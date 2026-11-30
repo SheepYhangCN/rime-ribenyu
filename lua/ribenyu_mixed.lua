@@ -24,11 +24,28 @@ local function load()
     end
   end
   for line in (lexicon.reading or ""):gmatch("[^\n]+") do
-    local text, r = line:match("^([^\t]+)\t([^\t]+)$")
+    local text, code, r = line:match("^([^\t]+)\t([^\t]+)\t([^\t]+)$")
     if text then
-      reading[text] = r
+      reading[text] = reading[text] or {}
+      reading[text][code] = r
+    else
+      local t2, k2 = line:match("^([^\t]+)\t([^\t]+)$")
+      if t2 then
+        reading[t2] = k2
+      end
     end
   end
+end
+
+local function reading_of(text, code)
+  local per = reading[text]
+  if type(per) == "string" then
+    return per
+  end
+  if per then
+    return per[code]
+  end
+  return nil
 end
 
 local function translator(input, seg)
@@ -45,7 +62,7 @@ local function translator(input, seg)
       if w:sub(-#e) ~= e then
         text = w .. e
       end
-      local r1, r2 = reading[w], reading[e]
+      local r1, r2 = reading_of(w, head), reading_of(e, tail)
       local comment = nil
       if r1 and r2 and text ~= w then
         comment = r1 .. r2

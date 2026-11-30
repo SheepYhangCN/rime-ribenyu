@@ -40,17 +40,6 @@ local function filter(input, env)
       r = per
     elseif per then
       r = per[raw]
-      if not r then
-        -- 该词形只有一个读音时，即使输入码对不上也安全（如罗马字长音变体）
-        local only, n = nil, 0
-        for _, v in pairs(per) do
-          only = v
-          n = n + 1
-        end
-        if n == 1 then
-          r = only
-        end
-      end
     end
     if r then
       local ok, shadow = pcall(ShadowCandidate, cand, cand.type, cand.text, r)

@@ -155,11 +155,19 @@ def main():
 
         if kind == "mixed":
             if lua is not None:
-                got = [c["text"] for c in lua.translate("ribenyu_mixed", inp)]
+                cands = lua.translate("ribenyu_mixed", inp)
             else:
-                got = python_mixed(lex_words, lex_en, inp)
+                cands = [{"text": t, "comment": None} for t in python_mixed(lex_words, lex_en, inp)]
+            got = [c["text"] for c in cands]
             if expected not in got:
                 failures.append("[mixed] %s 未切出 %s（实得 %s）" % (inp, expected, got[:3]))
+                continue
+            if expected_reading and lua is not None:
+                comment = next(c["comment"] for c in cands if c["text"] == expected)
+                if comment != expected_reading:
+                    failures.append("[mixed] %s 注释 %r != %r" % (expected, comment, expected_reading))
+                    continue
+                readings_verified += 1
             continue
 
         table = {"pinyin": py, "en": en, "romaji": ro}.get(kind)
