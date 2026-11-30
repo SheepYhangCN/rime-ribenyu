@@ -46,6 +46,15 @@ def norm_english(s):
     return s
 
 
+def reading_for(e, text):
+    """取该表记对应的读音：优先未限定或限定包含它的读音，否则退回第一个。"""
+    fallback = e.reb[0] if e.reb else ""
+    for reb, restr in zip(e.reb, e.reb_restr):
+        if not restr or text in restr:
+            return reb
+    return fallback
+
+
 def build(limit=None, core=False, out=None):
     out = out or ROOT
     os.makedirs(os.path.join(out, "lua"), exist_ok=True)
@@ -76,7 +85,7 @@ def build(limit=None, core=False, out=None):
                 stats["no_reading"] += 1
                 continue
             stats["kanji_word"] += 1
-            readings.setdefault(text, to_hira(reb0))
+            readings.setdefault(text, to_hira(reading_for(e, text)))
             for c in codes:
                 if len(c.replace(" ", "")) > 40:
                     continue
@@ -91,13 +100,14 @@ def build(limit=None, core=False, out=None):
         # 2) 罗马字 -> 词形
         if reb0:
             text = e.keb[0] if e.keb else reb0
-            for c in romaji.variants(reb0):
+            r0 = reading_for(e, text)
+            for c in romaji.variants(r0):
                 if len(c) > 40:
                     continue
                 key = (text, c)
                 if w > ro.get(key, 0):
                     ro[key] = w
-            readings.setdefault(text, to_hira(reb0))
+            readings.setdefault(text, to_hira(r0))
             stats["romaji"] += 1
 
         # 3) 英文 -> 片假名

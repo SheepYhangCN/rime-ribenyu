@@ -946,12 +946,10 @@ columns:
 アチャール	acha-ru	100
 アチャール	achaaru	100
 あちゃら漬け	acharazuke	100
-熱っちぃ	achi-	100
 アチーブ	achi-bu	300
 アチーブメント	achi-bumento	100
 アチーブメントテスト	achi-bumentotesuto	100
 あちち	achichi	100
-熱っちぃ	achii	100
 アチーブ	achiibu	300
 アチーブメント	achiibumento	100
 アチーブメントテスト	achiibumentotesuto	100
@@ -3248,9 +3246,9 @@ columns:
 赤狐	akagitsune	100
 赤子	akago	300
 赤米	akagome	100
-赤子の腕をひねる	akagono-dewonejiru	100
+赤子の腕をひねる	akagono-dewohineru	100
 赤子の手をひねる	akagonotewohineru	100
-赤子の腕をひねる	akagonoudewonejiru	100
+赤子の腕をひねる	akagonoudewohineru	100
 赤熊	akaguma	100
 赤組	akagumi	100
 赤黒い	akaguroi	100
@@ -3749,10 +3747,11 @@ columns:
 諦めが悪い	akiramegawarui	100
 諦めモード	akiramemo-do	100
 諦めモード	akiramemoodo	100
+諦めのいい	akiramenoi-	100
+諦めのいい	akiramenoii	100
 諦めの境地	akiramenokyo-chi	100
 諦めの境地	akiramenokyouchi	100
 諦めの悪い	akiramenowarui	100
-諦めのいい	akiramenoyoi	100
 諦める	akirameru	3000
 明らめる	akirameru	100
 諦めつく	akirametsuku	100
@@ -9688,8 +9687,10 @@ columns:
 圧着はがき	atchakuhagaki	100
 圧着肉	atchakuniku	100
 圧着端子	atchakutanshi	100
+熱っちぃ	atchi-	100
 あっち行け	atchi-ke	100
 アッチェレランド	atchiererando	100
+熱っちぃ	atchii	100
 あっち行け	atchiike	100
 あっち系	atchikei	100
 あっち向いてホイ	atchimuitehoi	100
@@ -49743,12 +49744,11 @@ columns:
 フェルール	fueru-ru	100
 フェルキッシャーベオバハター	fuerukissha-beobahata-	100
 フェルキッシャーベオバハター	fuerukisshaabeobahataa	100
-フェルマの原理	fueruma-nogenri	100
 フェルマーの最終定理	fueruma-nosaishu-teiri	100
 フェルマータ	fueruma-ta	100
-フェルマの原理	fuerumaanogenri	100
 フェルマーの最終定理	fuerumaanosaishuuteiri	100
 フェルマータ	fuerumaata	100
+フェルマの原理	fuerumanogenri	100
 フェルマ予想	fuerumayoso-	100
 フェルマ予想	fuerumayosou	100
 フェルミ	fuerumi	100
@@ -80485,7 +80485,6 @@ columns:
 ヒポクラテスの誓い	hipokuratesunochikai	100
 ヒポクリット	hipokuritto	100
 ヒポポタマス	hipopotamasu	100
-引っぺがす	hippagasu	100
 引っ剥ぐ	hippagu	100
 必敗	hippai	100
 逼迫	hippaku	100
@@ -80509,6 +80508,7 @@ columns:
 引っ張り強さ	hipparizuyosa	100
 引っ張る	hipparu	3000
 引っ叩く	hippataku	100
+引っぺがす	hippegasu	100
 ヒッピー	hippi-	600
 ヒッピースタイル	hippi-sutairu	100
 ヒッピー	hippii	600
@@ -124706,7 +124706,7 @@ columns:
 カタストロフィー	katasutorofuii	100
 方たち	katatachi	100
 方違え	katatagae	100
-方違へ所	katatagaedokoro	100
+方違へ所	katatagahedokoro	100
 方違い	katatagai	100
 片対数	katataisu-	100
 片対数グラフ	katataisu-gurafu	100
@@ -157266,8 +157266,8 @@ columns:
 車の両輪	kurumanoryo-rin	100
 車の両輪	kurumanoryourin	100
 包まる	kurumaru	100
-車冠オウム	kurumasakao-mu	100
-車冠オウム	kurumasakaoumu	100
+車冠オウム	kurumasao-mu	100
+車冠オウム	kurumasaoumu	100
 車社会	kurumashakai	100
 車糖	kurumato-	100
 車糖	kurumatou	100
@@ -175763,10 +175763,9 @@ columns:
 持ち札	mochifuda	100
 餅踏み	mochifumi	100
 持ち古す	mochifurusu	100
-持ちがよい	mochigai-	100
-持ちがよい	mochigaii	100
 持ち金	mochigane	100
 もち菓子	mochigashi	100
+持ちがよい	mochigayoi	100
 餅粥	mochigayu	100
 持ち芸	mochigei	100
 持ち駒	mochigoma	100
@@ -179583,6 +179582,7 @@ columns:
 ムラート	muraato	600
 村人	murabito	2000
 群千鳥	murachidori	100
+叢立ち	muradachi	600
 村高	muradaka	100
 村絵図	muraezu	100
 群烏	muragarasu	100
@@ -182387,8 +182387,8 @@ columns:
 泣き通す	nakitoosu	100
 泣き潰す	nakitsubusu	100
 泣き付く	nakitsuku	100
+泣き面	nakitsura	100
 泣き面に蜂	nakitsuranihachi	100
-泣き面	nakittsura	100
 啼兎	nakiusagi	100
 ナキウサギ科	nakiusagika	100
 泣き別れ	nakiwakare	100
@@ -199645,10 +199645,10 @@ columns:
 お上りさん	onoborisan	100
 己が	onoga	100
 己がじし	onogajishi	100
+オノゴロ島	onogorojima	100
 斧石	onoishi	100
 男	onoko	100
 男手	onokode	100
-オノゴロ島	onokorojima	100
 雄之万年草	onomannengusa	100
 オノマトペ	onomatope	100
 オノマトペア	onomatopea	100
@@ -260714,7 +260714,6 @@ columns:
 曹達	so-da	100
 ソーダ灰	so-dabai	100
 ソーダブレッド	so-dabureddo	100
-叢立ち	so-dachi	600
 ソーダファウンテン	so-dafuaunten	100
 ソーダフロート	so-dafuro-to	100
 ソーダガラス	so-dagarasu	100
@@ -264675,7 +264674,6 @@ columns:
 宋朝体	souchoutai	100
 そうだ	souda	800
 操舵	souda	100
-叢立ち	soudachi	600
 宗太鰹	soudagatsuo	100
 ソウダガツオ属	soudagatsuozoku	100
 壮大	soudai	2000
@@ -307909,7 +307907,6 @@ columns:
 茹で上がる	yudeagaru	100
 茹で上げる	yudeageru	100
 茹で豚	yudebuta	100
-茹でタコ	yudedako	100
 茹で海老	yudeebi	100
 茹で蟹	yudegani	100
 茹で時間	yudejikan	100
@@ -307920,6 +307917,7 @@ columns:
 油田	yuden	3000
 油田掘削施設	yudenkussakushisetsu	100
 茹でる	yuderu	3000
+茹でタコ	yudetako	100
 ゆで卵	yudetamago	100
 湯豆腐	yudo-fu	100
 湯通し	yudo-shi	100

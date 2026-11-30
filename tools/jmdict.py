@@ -14,13 +14,14 @@ PRI = {
 
 
 class Entry:
-    __slots__ = ("keb", "keb_pri", "reb", "reb_pri", "gloss", "lsrc")
+    __slots__ = ("keb", "keb_pri", "reb", "reb_pri", "reb_restr", "gloss", "lsrc")
 
     def __init__(self):
         self.keb = []
         self.keb_pri = []
         self.reb = []
         self.reb_pri = []
+        self.reb_restr = []   # 与 reb 一一对应：该读音适用的表记列表（空表示不限）
         self.gloss = []
         self.lsrc = []
 
@@ -45,8 +46,18 @@ def iter_entries(limit=None):
             e = Entry()
             e.keb = [x.text for x in el.findall("k_ele/keb") if x.text]
             e.keb_pri = [x.text for x in el.findall("k_ele/ke_pri") if x.text]
-            e.reb = [x.text for x in el.findall("r_ele/reb") if x.text]
-            e.reb_pri = [x.text for x in el.findall("r_ele/re_pri") if x.text]
+            e.reb = []
+            e.reb_pri = []
+            e.reb_restr = []
+            for r_ele in el.findall("r_ele"):
+                reb = r_ele.findtext("reb")
+                if not reb:
+                    continue
+                e.reb.append(reb)
+                for tag in r_ele.findall("re_pri"):
+                    if tag.text:
+                        e.reb_pri.append(tag.text)
+                e.reb_restr.append([x.text for x in r_ele.findall("re_restr") if x.text])
             e.gloss = [x.text for x in el.findall("sense/gloss") if x.text]
             e.lsrc = [(x.text, x.get(XML_LANG) or x.get("lang")) for x in el.findall("sense/lsource") if x.text]
             el.clear()

@@ -28,6 +28,12 @@ local function convert(s)
     if c == "-" then
       out[#out + 1] = "ー"
       i = i + 1
+    elseif s:sub(i, i + 2) == "tch" and i > 1 then
+      out[#out + 1] = "っ"
+      i = i + 1
+    elseif c == "m" and i > 1 and s:sub(i + 1, i + 1):match("[bpm]") then
+      out[#out + 1] = "ん"
+      i = i + 1
     elseif c:match("[bcdfghjklmpqrstvwxyz]") and s:sub(i + 1, i + 1) == c then
       out[#out + 1] = "っ"
       i = i + 1
