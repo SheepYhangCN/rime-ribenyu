@@ -5,6 +5,8 @@ name: ribenyu
 version: "0.1.0"
 sort: by_weight
 use_preset_vocabulary: false
+import_tables:
+  - ribenyu_alias
 columns:
   - text
   - code

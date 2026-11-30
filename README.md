@@ -23,7 +23,8 @@
 
 ```
 ribenyu.schema.yaml         方案定义：speller / translator / filter / 标点
-ribenyu.dict.yaml           拼音 → 日文汉字词（约 23 万词条）
+ribenyu.dict.yaml           拼音 → 日文汉字词（约 23 万词条，import_tables 引入补码库）
+ribenyu_alias.dict.yaml     人工补码（独立文件、CC BY-NC-SA，默认只有表头）
 ribenyu_romaji.dict.yaml    罗马字 → 词形
 ribenyu_en.dict.yaml        英文 → 片假名外来语（约 6.3 万行）
 lua/ribenyu_kana.lua        罗马字 → 假名（逐音节转换，支持促音、长音、拨音）
@@ -43,7 +44,7 @@ build-report.txt            最近一次构建的统计
 
 1. 安装一个带 **librime-lua** 插件的 Rime 发行版：Windows 用 [Weasel](https://github.com/rime/weasel/releases)（0.16+ 自带），macOS 用鼠须管，Linux 用 ibus-rime / fcitx5-rime。
 2. 把以下文件复制到 Rime 用户目录（Windows：`%APPDATA%\Rime`；macOS：`~/Library/Rime`）：
-   `ribenyu.schema.yaml`、`ribenyu.dict.yaml`、`ribenyu_romaji.dict.yaml`、`ribenyu_en.dict.yaml`，以及整个 `lua/` 目录（保持目录名为 `lua`）。
+   `ribenyu.schema.yaml`、`ribenyu.dict.yaml`、`ribenyu_alias.dict.yaml`、`ribenyu_romaji.dict.yaml`、`ribenyu_en.dict.yaml`，以及整个 `lua/` 目录（保持目录名为 `lua`）。
 3. 把 `default.custom.yaml.snippet` 里的内容合并进 `default.custom.yaml` 的 `patch` 节点，把 `ribenyu` 加进 `schema_list`。若你已经在用 rime-ice，只需加一行 `- schema: ribenyu`，不要整段覆盖。
 4. 重新部署（Weasel：右键托盘图标 →「重新部署」；鼠须管：菜单 →「重新部署」），然后用 `F4` 之类的方式切换到「日本语」。
 
@@ -56,7 +57,7 @@ build-report.txt            最近一次构建的统计
 | 输入 | 说明 | 例子 |
 | --- | --- | --- |
 | 拼音 | 日文汉字词的普通话读音连写；ü 用 `v` | `jiankangbaoxian` → 健康保険，`lvxing` → 旅行 |
-| 罗马字 | 平文式/训令式混排，长音可写 `ou`/`oo`/`oh`，也可用 `-` 表示长音 | `toukyou` → 東京，`ko-hi-` → 珈琲（こーひー） |
+| 罗马字 | 平文式/训令式混排，长音可写 `ou`/`oo`（按主码），也可用 `-` 表示长音 | `toukyou` → 東京，`ko-hi-` → 珈琲（こーひー） |
 | 英文 | JMdict 中标注了英文来源的外来语原文；含连字符的词直接按 `-` | `schedule` → スケジュール，`ice-cream` → アイスクリーム |
 | 混打 | 最长拼音前缀 + 最长英文后缀，两边都查不到时英文原样上屏 | `liuxueshengvisa` → 留学生ビザ |
 
@@ -70,7 +71,7 @@ build-report.txt            最近一次构建的统计
 python tools/sources.py        # 下载 JMdict / Unihan 到 data/cache/
 python tools/build.py          # 全量：生成三个 dict + 两个 lua 词表 + build-report.txt
 python tools/build.py --core   # 精简模式（只保留权重 ≥ 400 的词条）
-python tools/build.py --limit 20000 --out build   # 小样本构建到指定目录
+python tools/build.py --limit 20000 --out build   # 小样本构建；--limit 必须配 --out，避免覆盖正式词库
 pip install lupa               # 可选：让测试直接执行 lua/ 下的代码
 python tests/check.py          # 离线回归：用例命中、读音注释、编码合法性、规模下限
 ```
@@ -88,7 +89,7 @@ python tests/check.py          # 离线回归：用例命中、读音注释、�
 ## 许可
 
 - **代码**（`tools/`、`lua/`、schema、测试）：GPL-3.0，见 [LICENSE](LICENSE)。
-- **词库数据**：由 JMdict（© EDRDG，CC BY-SA 4.0）与 Unihan 生成，按 CC BY-SA 4.0 分发，不得叠加非商业限制；人工补码表 `data/alias.tsv` 为 CC BY-NC-SA 4.0。完整说明见 [LICENSE-DATA.md](LICENSE-DATA.md)。
+- **词库数据**：由 JMdict（© EDRDG，CC BY-SA 4.0）与 Unihan 生成，按 CC BY-SA 4.0 分发，不得叠加非商业限制；人工补码表 `data/alias.tsv` 及其产物 `ribenyu_alias.dict.yaml` 为 CC BY-NC-SA 4.0，单独成文件、由 `import_tables` 引入，不改变 BY-SA 词库的授权。完整说明见 [LICENSE-DATA.md](LICENSE-DATA.md)。
 
 ## 已知限制
 

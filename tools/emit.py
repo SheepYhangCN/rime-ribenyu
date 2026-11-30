@@ -8,7 +8,7 @@ name: {name}
 version: "0.1.0"
 sort: by_weight
 use_preset_vocabulary: false
-columns:
+{imports}columns:
   - text
   - code
   - weight
@@ -31,11 +31,17 @@ return {{
 """
 
 
-def write_dict(path, name, rows):
-    """rows: iterable of (text, code, weight)；按 code/权重 稳定排序。"""
+def write_dict(path, name, rows, imports=()):
+    """rows: iterable of (text, code, weight)；按 code/权重 稳定排序。
+
+    imports: 需要 import_tables 引入的其它词库名（用于把不同授权的词库分文件存放）。
+    """
     rows = sorted(rows, key=lambda r: (r[1], -r[2], r[0]))
+    imports_s = ""
+    if imports:
+        imports_s = "import_tables:\n" + "".join("  - %s\n" % n for n in imports)
     with open(path, "w", encoding="utf-8", newline="\n") as f:
-        f.write(DICT_HEADER.format(name=name))
+        f.write(DICT_HEADER.format(name=name, imports=imports_s))
         for text, code, weight in rows:
             f.write("%s\t%s\t%d\n" % (text, code, weight))
     return len(rows)

@@ -27,9 +27,10 @@ CC BY-SA 4.0 要求：署名、注明是否修改、以相同许可分发演绎�
 
 ## 人工补码表（data/alias.tsv）
 
-- 许可：CC BY-NC-SA 4.0（由项目作者指定）。
+- 许可：CC BY-NC-SA 4.0（由项目作者指定），适用于 `data/alias.tsv` 与构建产物 `ribenyu_alias.dict.yaml`。
 - 内容：仅含人工整理的「编码 → 词条」补充，不含从 JMdict 复制的数据。
-- 它与 JMdict 派生文件相互独立；若你要在商业场景使用，可单独移除该文件并重建词库。
+- **单独成库**：这些条目不会写进 `ribenyu.dict.yaml`，而是生成独立的 `ribenyu_alias.dict.yaml`，由 `ribenyu.dict.yaml` 的 `import_tables` 在部署时合并。因此 BY-SA 词库里不含 NC 内容，两种授权可以各自成立。
+- 若要在商业场景使用，删除 `ribenyu_alias.dict.yaml` 与 `data/alias.tsv`、去掉 `ribenyu.dict.yaml` 里的 `import_tables` 后重建即可，其余词库不受影响。
 
 ## 生成脚本与构建
 

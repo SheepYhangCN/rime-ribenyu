@@ -3,7 +3,7 @@
 用法：
   python tools/build.py              # 全量构建
   python tools/build.py --core       # 只出高频词（部署更快）
-  python tools/build.py --limit 3000 # 抽样构建，用于开发自测
+  python tools/build.py --limit 3000 --out build/test  # 抽样构建（必须指定 --out）
 """
 import argparse
 import os
@@ -52,6 +52,7 @@ def build(limit=None, core=False, out=None):
     alias_table = alias.load()
 
     py, ro, en = {}, {}, {}            # (text, code) -> weight
+    alias_rows = {}                    # (text, code) -> weight（单独成库，避免许可证混入）
     readings = {}                      # text -> 假名读音
     stats = {"entries": 0, "kanji_word": 0, "no_reading": 0, "romaji": 0, "english": 0, "skipped": 0}
 
@@ -65,9 +66,6 @@ def build(limit=None, core=False, out=None):
             if not pinyin.has_kanji(text):
                 continue
             codes = [" ".join(syl) for syl in pinyin.word_codes(text, rd)]
-            for extra in alias_table.get(text, []):
-                if extra and extra not in codes:
-                    codes.append(extra)
             if not codes:
                 stats["no_reading"] += 1
                 continue
@@ -79,6 +77,13 @@ def build(limit=None, core=False, out=None):
                 key = (text, c)
                 if w > py.get(key, 0):
                     py[key] = w
+            for extra in alias_table.get(text, []):
+                c = extra.strip()
+                if not c or len(c.replace(" ", "")) > 40:
+                    continue
+                key = (text, c)
+                if w > alias_rows.get(key, 0):
+                    alias_rows[key] = w
 
         # 2) 罗马字 -> 词形
         if reb0:
@@ -125,8 +130,11 @@ def build(limit=None, core=False, out=None):
         py = {k: v for k, v in py.items() if v >= 400}
         ro = {k: v for k, v in ro.items() if v >= 400}
 
+    n_alias = emit.write_dict(os.path.join(out, "ribenyu_alias.dict.yaml"), "ribenyu_alias",
+                              [(t, c, w) for (t, c), w in alias_rows.items()])
     n_py = emit.write_dict(os.path.join(out, "ribenyu.dict.yaml"), "ribenyu",
-                           [(t, c, w) for (t, c), w in py.items()])
+                           [(t, c, w) for (t, c), w in py.items()],
+                           imports=("ribenyu_alias",))
     n_ro = emit.write_dict(os.path.join(out, "ribenyu_romaji.dict.yaml"), "ribenyu_romaji",
                            [(t, c, w) for (t, c), w in ro.items()])
     n_en = emit.write_dict(os.path.join(out, "ribenyu_en.dict.yaml"), "ribenyu_en",
@@ -151,7 +159,12 @@ def build(limit=None, core=False, out=None):
             out[code] = lst[:per_code]
         return out
 
-    words = top_codes(py, LEXICON_WORDS_CAP, 5, compact=True)
+    py_all = dict(py)
+    for (text, code), w in alias_rows.items():
+        if w > py_all.get((text, code), 0):
+            py_all[(text, code)] = w
+
+    words = top_codes(py_all, LEXICON_WORDS_CAP, 5, compact=True)
     english = top_codes(en, EN_CAP, 2)
     keep = {t for lst in words.values() for t, _ in lst} | {t for lst in english.values() for t, _ in lst}
     lex_readings = {t: readings[t] for t in keep if readings.get(t) and t in readings}
@@ -165,6 +178,7 @@ def build(limit=None, core=False, out=None):
         "entries parsed: %d" % stats["entries"],
         "pinyin rows: %d (from %d kanji words, %d without mandarin reading)"
         % (n_py, stats["kanji_word"], stats["no_reading"]),
+        "alias rows: %d (separate NC dict, imported by ribenyu)" % n_alias,
         "romaji rows: %d" % n_ro,
         "english rows: %d (from %d katakana words)" % (n_en, stats["english"]),
         "lexicon lines: %d (words cap %d, english cap %d)" % (n_lex, LEXICON_WORDS_CAP, EN_CAP),
@@ -182,10 +196,10 @@ def main(argv=None):
     ap.add_argument("--out", default=None)
     args = ap.parse_args(argv)
     out = args.out
-    if out and not os.path.isdir(out):
-        os.makedirs(os.path.join(out, "lua"), exist_ok=True)
-    if not out:
-        os.makedirs(os.path.join(ROOT, "lua"), exist_ok=True)
+    if args.limit is not None and not args.out:
+        ap.error("--limit 只是抽样自测，请同时用 --out build/test 指定输出目录，避免覆盖仓库里的正式词库")
+    out = args.out or ROOT
+    os.makedirs(os.path.join(out, "lua"), exist_ok=True)
     build(limit=args.limit, core=args.core, out=out)
 
 

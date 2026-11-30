@@ -3,6 +3,7 @@ source: JMdict (EDRDG, CC BY-SA 4.0) + Unihan (Unicode, Unicode License)
 output mode: full
 entries parsed: 219330
 pinyin rows: 409178 (from 231936 kanji words, 6 without mandarin reading)
+alias rows: 0 (separate NC dict, imported by ribenyu)
 romaji rows: 314078
 english rows: 63386 (from 45584 katakana words)
 lexicon lines: 206478 (words cap 50000, english cap 15000)

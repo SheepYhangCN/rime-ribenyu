@@ -69,18 +69,49 @@ def load_cases():
     return cases
 
 
-def python_mixed(py, en, inp):
-    """Lua 不可用时的兜底模型：与 ribenyu_mixed.lua 的判定逐字对应。"""
+def load_lexicon():
+    """读取 lua/ribenyu_lexicon.lua 的投影：与 ribenyu_mixed.lua 看到的数据完全一致。"""
+    path = os.path.join(ROOT, "lua", "ribenyu_lexicon.lua")
+    with open(path, encoding="utf-8") as f:
+        src = f.read()
+
+    def section(name):
+        m = re.search(r"\b%s = \[==\[\n(.*?)\n\]==\]" % name, src, re.S)
+        return m.group(1) if m else ""
+
+    words, english = {}, {}
+    for line in section("words").splitlines():
+        parts = line.split("\t")
+        if len(parts) >= 2 and parts[0] and parts[0] not in words:
+            words[parts[0]] = parts[1]
+    for line in section("english").splitlines():
+        parts = line.split("\t")
+        if len(parts) >= 2 and parts[0] and parts[0] not in english:
+            english[parts[0]] = parts[1]
+    return words, english
+
+
+def python_mixed(words, english, inp):
+    """Lua 不可用时的兜底模型：同一份 lexicon 投影、同样的切分与最多 3 个候选。"""
+    out = []
     for cut in range(len(inp) - 2, 1, -1):
         head, tail = inp[:cut], inp[cut:]
-        if head in py and tail in en and re.match(r"^[a-z]+$", tail):
-            w, e = py[head][0][0], en[tail][0][0]
-            return w if w.endswith(e) else w + e
-    return ""
+        w, e = words.get(head), english.get(tail)
+        if w and e and re.match(r"^[a-z]+$", tail):
+            out.append(w if w.endswith(e) else w + e)
+            if len(out) >= 3:
+                break
+    return out
 
 
 def main():
     py = load_dict(os.path.join(ROOT, "ribenyu.dict.yaml"))
+    alias_path = os.path.join(ROOT, "ribenyu_alias.dict.yaml")
+    if os.path.exists(alias_path):
+        for code, items in load_dict(alias_path).items():
+            merged = py.setdefault(code, [])
+            merged.extend(items)
+            merged.sort(key=lambda x: (-x[1], x[0]))
     en = load_dict(os.path.join(ROOT, "ribenyu_en.dict.yaml"))
     ro = load_dict(os.path.join(ROOT, "ribenyu_romaji.dict.yaml"))
     reading = load_reading()
@@ -93,6 +124,7 @@ def main():
     except Exception as exc:  # 缺少 lupa 或 Lua 运行失败
         lua_note = "SKIP Lua 覆盖（%s: %s）" % (exc.__class__.__name__, exc)
 
+    lex_words, lex_en = load_lexicon()
     failures = []
     kana_skipped = 0
     readings_verified = 0
@@ -110,11 +142,10 @@ def main():
         if kind == "mixed":
             if lua is not None:
                 got = [c["text"] for c in lua.translate("ribenyu_mixed", inp)]
-                hit = expected in got
             else:
-                hit = python_mixed(py, en, inp) == expected
-            if not hit:
-                failures.append("[mixed] %s 未切出 %s" % (inp, expected))
+                got = python_mixed(lex_words, lex_en, inp)
+            if expected not in got:
+                failures.append("[mixed] %s 未切出 %s（实得 %s）" % (inp, expected, got[:3]))
             continue
 
         table = {"pinyin": py, "en": en, "romaji": ro}.get(kind)
@@ -166,7 +197,7 @@ def main():
     print("pinyin rows=%d codes=%d" % (n_py, len(py)))
     print("english rows=%d codes=%d" % (n_en, len(en)))
     print("romaji rows=%d codes=%d" % (sum(len(v) for v in ro.values()), len(ro)))
-    print("reading entries=%d" % len(reading))
+    print("reading entries=%d, lexicon codes=%d/%d" % (len(reading), len(lex_words), len(lex_en)))
     if lua is None:
         print(lua_note)
     else:
