@@ -4,6 +4,6 @@ output mode: full
 entries parsed: 219330
 pinyin rows: 409195 (from 231950 kanji words, 20 without mandarin reading)
 alias rows: 0 (separate NC dict, imported by ribenyu)
-romaji rows: 314076
+romaji rows: 313914
 english rows: 63386 (from 45584 katakana words)
-lexicon lines: 206503 (words cap 50000, english cap 15000)
+lexicon lines: 210580 (words cap 50000, english cap 15000)

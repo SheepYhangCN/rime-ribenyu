@@ -55,7 +55,7 @@ def write_romaji_table(path, pairs):
 
 
 def write_lua(path, words, english, reading):
-    """words: code->rows 列表；english 同；reading: text->读音。"""
+    """words: code->rows 列表；english 同；reading: (text, code)->读音。"""
     def dump_words(d):
         lines = []
         for code in sorted(d):
@@ -65,7 +65,13 @@ def write_lua(path, words, english, reading):
 
     words_s = dump_words(words)
     english_s = dump_words(english)
-    reading_s = "\n".join("%s\t%s" % (t, reading[t]) for t in sorted(reading))
+    reading_lines = []
+    for t, c in sorted(reading):
+        if c:
+            reading_lines.append("%s\t%s\t%s" % (t, c, reading[(t, c)]))
+        else:
+            reading_lines.append("%s\t%s" % (t, reading[(t, c)]))
+    reading_s = "\n".join(reading_lines)
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(LUA_HEADER.format(words=words_s, english=english_s, reading=reading_s))
     return len(words_s.splitlines()) + len(english_s.splitlines()) + len(reading_s.splitlines())

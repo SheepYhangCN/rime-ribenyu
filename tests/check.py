@@ -41,6 +41,7 @@ def load_dict(path):
 
 
 def load_reading():
+    """返回 (词形, 编码) -> 假名读音，与 filter 使用的键一致。"""
     path = os.path.join(ROOT, "lua", "ribenyu_lexicon.lua")
     with open(path, encoding="utf-8") as f:
         src = f.read()
@@ -50,9 +51,22 @@ def load_reading():
         return table
     for line in m.group(1).splitlines():
         parts = line.split("\t")
-        if len(parts) >= 2 and parts[0]:
-            table[parts[0]] = parts[1]
+        if len(parts) >= 3 and parts[0] and parts[1]:
+            table[(parts[0], parts[1])] = parts[2]
+        elif len(parts) == 2 and parts[0]:
+            table[(parts[0], "")] = parts[1]
     return table
+
+
+def reading_of(table, text, code):
+    """先按精确编码取；取不到时，若该词形所有编码读音一致则用之。"""
+    got = table.get((text, ""))
+    if got is None:
+        got = table.get((text, code.replace(" ", "")))
+    if got is not None:
+        return got
+    vals = {v for (t, _c), v in table.items() if t == text}
+    return vals.pop() if len(vals) == 1 else None
 
 
 def load_cases():
@@ -158,12 +172,12 @@ def main():
             continue
         if not expected_reading:
             continue
-        got = reading.get(expected)
+        got = reading_of(reading, expected, inp)
         if got != expected_reading:
             failures.append("[%s] %s 读音 %r != %r" % (kind, expected, got, expected_reading))
             continue
         if lua is not None:
-            filtered = lua.filter("ribenyu_reading", expected)
+            filtered = lua.filter("ribenyu_reading", expected, inp)
             comment = filtered[0]["comment"] if filtered else None
             if comment != expected_reading:
                 failures.append("[filter] %s 注释 %r != %r" % (expected, comment, expected_reading))

@@ -27,6 +27,16 @@ STEM = {"き": "ky", "し": "sh", "ち": "ch", "に": "ny", "ひ": "hy", "み": 
         "り": "ry", "ぎ": "gy", "じ": "j", "び": "by", "ぴ": "py", "て": "ty",
         "で": "dy", "ふ": "fy", "う": "w", "ゔ": "v"}
 
+# 扩展片假名（外来语）：基字 + 小写元音，按赫本式拼写，不能由上面的词干规则推出
+EXT = {
+    ("ふ", "ぁ"): "fa", ("ふ", "ぃ"): "fi", ("ふ", "ぇ"): "fe", ("ふ", "ぉ"): "fo",
+    ("う", "ぃ"): "wi", ("う", "ぇ"): "we", ("う", "ぉ"): "wo",
+    ("て", "ぃ"): "ti", ("で", "ぃ"): "di",
+    ("と", "ぅ"): "tu", ("ど", "ぅ"): "du",
+    ("つ", "ぁ"): "tsa", ("つ", "ぃ"): "tsi", ("つ", "ぇ"): "tse", ("つ", "ぉ"): "tso",
+    ("し", "ぇ"): "she", ("じ", "ぇ"): "je", ("ち", "ぇ"): "che", ("い", "ぇ"): "ye",
+}
+
 KANA = {k: v for k, v in BASE.items()}
 for k in list(KANA):
     # 片假名 -> 同一罗马字
@@ -62,6 +72,10 @@ def romanize(kana):
             out.append("v" + {"ぁ": "a", "ぃ": "i", "ぅ": "u", "ぇ": "e", "ぉ": "o"}[nxt])
             i += 2
             continue
+        if (ch, nxt) in EXT:
+            out.append(EXT[(ch, nxt)])
+            i += 2
+            continue
         if ch in STEM and nxt in GLIDE:
             out.append(STEM[ch] + GLIDE[nxt])
             i += 2
@@ -94,6 +108,13 @@ def kana_table():
     # ヴァ行与 wu：不能由 う/ゔ 词干拗音推导，单独补齐
     for roman, kana in (("va", "ゔぁ"), ("vi", "ゔぃ"), ("ve", "ゔぇ"),
                         ("vo", "ゔぉ"), ("wu", "う")):
+        rev.setdefault(roman, kana)
+    # 扩展片假名：与 romanize 的 EXT 一一对应
+    for roman, kana in (("fa", "ふぁ"), ("fi", "ふぃ"), ("fe", "ふぇ"), ("fo", "ふぉ"),
+                        ("wi", "うぃ"), ("we", "うぇ"), ("ti", "てぃ"), ("di", "でぃ"),
+                        ("tu", "とぅ"), ("du", "どぅ"), ("tsa", "つぁ"), ("tsi", "つぃ"),
+                        ("tse", "つぇ"), ("tso", "つぉ"), ("she", "しぇ"), ("je", "じぇ"),
+                        ("che", "ちぇ"), ("ye", "いぇ")):
         rev.setdefault(roman, kana)
     return [(r, k) for r, k in rev.items()]
 

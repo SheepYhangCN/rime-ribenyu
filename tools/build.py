@@ -55,6 +55,18 @@ def reading_for(e, text):
     return fallback
 
 
+def note_reading(readings, text, code, kana, weight):
+    """按 (词形, 编码) 记录读音，同码取权重最高的词条，避免同形异读注错。"""
+    kana = to_hira(kana)
+    if not kana:
+        return
+    key = (text, code.replace(" ", ""))
+    old = readings.get(key)
+    # 同码多读音时取权重最高者；权重相同保留先出现的（JMdict 词条顺序）
+    if old is None or weight > old[0]:
+        readings[key] = (weight, kana)
+
+
 def build(limit=None, core=False, out=None):
     out = out or ROOT
     os.makedirs(os.path.join(out, "lua"), exist_ok=True)
@@ -63,7 +75,7 @@ def build(limit=None, core=False, out=None):
 
     py, ro, en = {}, {}, {}            # (text, code) -> weight
     alias_rows = {}                    # (text, code) -> weight（单独成库，避免许可证混入）
-    readings = {}                      # text -> 假名读音
+    readings = {}                      # (text, code) -> (weight, 假名读音)
     stats = {"entries": 0, "kanji_word": 0, "no_reading": 0, "romaji": 0, "english": 0, "skipped": 0}
 
     for e in jmdict.iter_entries(limit):
@@ -85,13 +97,13 @@ def build(limit=None, core=False, out=None):
                 stats["no_reading"] += 1
                 continue
             stats["kanji_word"] += 1
-            readings.setdefault(text, to_hira(reading_for(e, text)))
             for c in codes:
                 if len(c.replace(" ", "")) > 40:
                     continue
                 key = (text, c)
                 if w > py.get(key, 0):
                     py[key] = w
+                note_reading(readings, text, c, reading_for(e, text), w)
             for c in extras:
                 key = (text, c)
                 if w > alias_rows.get(key, 0):
@@ -107,7 +119,7 @@ def build(limit=None, core=False, out=None):
                 key = (text, c)
                 if w > ro.get(key, 0):
                     ro[key] = w
-            readings.setdefault(text, to_hira(r0))
+                note_reading(readings, text, c, r0, w)
             stats["romaji"] += 1
 
         # 3) 英文 -> 片假名
@@ -133,11 +145,11 @@ def build(limit=None, core=False, out=None):
         if not codes:
             continue
         stats["english"] += 1
-        readings.setdefault(kat, to_hira(kat))
         for c in codes[:3]:
             key = (kat, c)
             if w > en.get(key, 0):
                 en[key] = w
+            note_reading(readings, kat, c, kat, w)
 
     if core:
         py = {k: v for k, v in py.items() if v >= 400}
@@ -178,7 +190,19 @@ def build(limit=None, core=False, out=None):
     words = top_codes(py, LEXICON_WORDS_CAP, 5, compact=True)
     english = top_codes(en, EN_CAP, 2)
     keep = {t for lst in words.values() for t, _ in lst} | {t for lst in english.values() for t, _ in lst}
-    lex_readings = {t: readings[t] for t in keep if readings.get(t) and t in readings}
+    # 同一词形所有编码读音一致时压成两列，只有同形异读才逐码记录，控制 lua 体积
+    lex_readings = {}
+    by_text = {}
+    for (text, code), (_w, kana) in readings.items():
+        if text in keep:
+            by_text.setdefault(text, {})[code] = kana
+    for text, codes in by_text.items():
+        vals = set(codes.values())
+        if len(vals) == 1:
+            lex_readings[(text, "")] = vals.pop()
+        else:
+            for code, kana in codes.items():
+                lex_readings[(text, code)] = kana
     n_lex = emit.write_lua(os.path.join(out, "lua", "ribenyu_lexicon.lua"), words, english, lex_readings)
     emit.write_romaji_table(os.path.join(out, "lua", "ribenyu_romaji_table.lua"), romaji.kana_table())
 

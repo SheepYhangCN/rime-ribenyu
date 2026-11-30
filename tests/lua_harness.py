@@ -27,12 +27,13 @@ function _translate(module_name, input)
   return out
 end
 
-function _filter(module_name, input)
+function _filter(module_name, input, raw)
   local m = require(module_name)
   local items = { Candidate("test", 0, #input, input, nil) }
   local idx = 0
   local out = {}
-  local env = { iter = function() return function() idx = idx + 1; return items[idx] end end }
+  local env = { iter = function() return function() idx = idx + 1; return items[idx] end end,
+                engine = { context = { input = raw or input } } }
   _G.yield = function(c) out[#out + 1] = { text = c.text, comment = c.comment, type = c.type } end
   m.filter(input, env)
   return out
@@ -59,5 +60,5 @@ class LuaHarness:
     def translate(self, module, text):
         return self._rows(self.lua.globals()._translate(module, text))
 
-    def filter(self, module, text):
-        return self._rows(self.lua.globals()._filter(module, text))
+    def filter(self, module, text, raw=None):
+        return self._rows(self.lua.globals()._filter(module, text, raw or text))
