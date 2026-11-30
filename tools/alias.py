@@ -1,4 +1,7 @@
-"""人工补码表：text<TAB>code，用于中文习惯读音、异体读不出来的词。"""
+"""人工补码表：code<TAB>text（编码在前、词条在后），用于中文习惯读音、异体读不出来的词。
+
+编码按音节用空格分隔，例如 zai liu；ü 写 v。
+"""
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))

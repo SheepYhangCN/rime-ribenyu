@@ -52,7 +52,7 @@ engine:
     - uniquifier
 
 speller:
-  alphabet: zyxwvutsrqponmlkjihgfedcba
+  alphabet: zyxwvutsrqponmlkjihgfedcba-
   initials: zyxwvutsrqponmlkjihgfedcba
   delimiter: " '"
   max_code_length: 60

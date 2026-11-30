@@ -42,7 +42,7 @@ local function translator(input, seg)
     local w, e = words[head], english[tail]
     if w and e and tail:match("^[a-z]+$") then
       local text = w
-      if #e <= #w and w:sub(-#e) ~= e then
+      if w:sub(-#e) ~= e then
         text = w .. e
       end
       local r1, r2 = reading[w], reading[e]

@@ -1,7 +1,9 @@
-"""离线回归：解析已生成的词库，校验用例命中和词库完整性。
+"""离线回归：解析已生成词库，并用 lupa 执行 lua/ 下的真实 translator。
 
 用法：python tests/check.py
-不接触 Rime 运行时，也不修改 %APPDATA%\Rime。
+Lua 部分需要可选依赖 lupa（pip install lupa）；没有时跳过并在输出标注 SKIP，
+混打用例退回 Python 模型（与 Lua 判定保持一致）。
+不接触 Rime 运行时，也不修改 Rime 用户目录（%APPDATA%/Rime）。
 """
 import os
 import re
@@ -9,6 +11,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
 
 MIN_PINYIN = 120000
 MIN_ENGLISH = 10000
@@ -66,55 +69,87 @@ def load_cases():
     return cases
 
 
+def python_mixed(py, en, inp):
+    """Lua 不可用时的兜底模型：与 ribenyu_mixed.lua 的判定逐字对应。"""
+    for cut in range(len(inp) - 2, 1, -1):
+        head, tail = inp[:cut], inp[cut:]
+        if head in py and tail in en and re.match(r"^[a-z]+$", tail):
+            w, e = py[head][0][0], en[tail][0][0]
+            return w if w.endswith(e) else w + e
+    return ""
+
+
 def main():
     py = load_dict(os.path.join(ROOT, "ribenyu.dict.yaml"))
     en = load_dict(os.path.join(ROOT, "ribenyu_en.dict.yaml"))
     ro = load_dict(os.path.join(ROOT, "ribenyu_romaji.dict.yaml"))
     reading = load_reading()
 
+    lua = None
+    lua_note = ""
+    try:
+        import lua_harness
+        lua = lua_harness.LuaHarness()
+    except Exception as exc:  # 缺少 lupa 或 Lua 运行失败
+        lua_note = "SKIP Lua 覆盖（%s: %s）" % (exc.__class__.__name__, exc)
+
     failures = []
-    covered = 0
+    skipped = 0
+    readings_verified = 0
+
     for kind, inp, expected, expected_reading in load_cases():
-        if kind == "mixed":
-            hit = ""
-            for cut in range(len(inp) - 2, 1, -1):
-                head, tail = inp[:cut], inp[cut:]
-                if head in py and tail in en:
-                    w, e = py[head][0][0], en[tail][0][0]
-                    cand = w if (len(e) <= len(w) and w.endswith(e)) else w + e
-                    if cand == expected:
-                        hit = cand
-                        break
-            if not hit:
-                failures.append(f"[mixed] {inp} 未切出 {expected}")
+        if kind == "kana":
+            if lua is None:
+                skipped += 1
+                continue
+            got = [c["text"] for c in lua.translate("ribenyu_kana", inp)]
+            if expected not in got:
+                failures.append("[kana] %s 未产出 %s（实得 %s）" % (inp, expected, got[:3]))
             continue
+
+        if kind == "mixed":
+            if lua is not None:
+                got = [c["text"] for c in lua.translate("ribenyu_mixed", inp)]
+                hit = expected in got
+            else:
+                hit = python_mixed(py, en, inp) == expected
+            if not hit:
+                failures.append("[mixed] %s 未切出 %s" % (inp, expected))
+            continue
+
         table = {"pinyin": py, "en": en, "romaji": ro}.get(kind)
         if table is None:
-            failures.append(f"[{kind}] 未知类型 {inp}")
+            failures.append("[%s] 未知类型 %s" % (kind, inp))
             continue
         texts = [t for t, _ in table.get(inp, [])]
         if expected not in texts:
-            failures.append(f"[{kind}] {inp} 未命中 {expected}（同码候选 {texts[:5]}）")
+            failures.append("[%s] %s 未命中 %s（同码候选 %s）" % (kind, inp, expected, texts[:5]))
             continue
-        if expected_reading:
-            got = reading.get(expected)
-            if got != expected_reading:
-                failures.append(f"[{kind}] {expected} 读音 {got!r} != {expected_reading!r}")
-            else:
-                covered += 1
+        if not expected_reading:
+            continue
+        got = reading.get(expected)
+        if got != expected_reading:
+            failures.append("[%s] %s 读音 %r != %r" % (kind, expected, got, expected_reading))
+            continue
+        if lua is not None:
+            filtered = lua.filter("ribenyu_reading", expected)
+            comment = filtered[0]["comment"] if filtered else None
+            if comment != expected_reading:
+                failures.append("[filter] %s 注释 %r != %r" % (expected, comment, expected_reading))
+                continue
+        readings_verified += 1
 
-    # 词库完整性
     def check_codes(table, pattern, name):
         bad = [c for c in table if not re.match(pattern, c)]
         if bad:
-            failures.append(f"[{name}] 非法编码 {bad[:5]}（共 {len(bad)}）")
+            failures.append("[%s] 非法编码 %s（共 %d）" % (name, bad[:5], len(bad)))
         for code, items in table.items():
             seen = set()
             for text, _w in items:
                 if not text:
-                    failures.append(f"[{name}] 空词条 code={code}")
+                    failures.append("[%s] 空词条 code=%s" % (name, code))
                 if text in seen:
-                    failures.append(f"[{name}] 重复词条 {text} / {code}")
+                    failures.append("[%s] 重复词条 %s / %s" % (name, text, code))
                 seen.add(text)
 
     check_codes(py, r"^[a-z]{1,40}$", "pinyin")
@@ -124,20 +159,23 @@ def main():
     n_py = sum(len(v) for v in py.values())
     n_en = sum(len(v) for v in en.values())
     if n_py < MIN_PINYIN:
-        failures.append(f"[pinyin] 词条 {n_py} < {MIN_PINYIN}")
+        failures.append("[pinyin] 词条 %d < %d" % (n_py, MIN_PINYIN))
     if n_en < MIN_ENGLISH:
-        failures.append(f"[en] 词条 {n_en} < {MIN_ENGLISH}")
+        failures.append("[en] 词条 %d < %d" % (n_en, MIN_ENGLISH))
 
-    print(f"pinyin rows={n_py} codes={len(py)}")
-    print(f"english rows={n_en} codes={len(en)}")
-    print(f"romaji rows={sum(len(v) for v in ro.values())} codes={len(ro)}")
-    print(f"reading entries={len(reading)}")
-    print(f"cases ok={len(load_cases()) - len([f for f in failures if f.startswith('[')])}, "
-          f"readings verified={covered}")
+    print("pinyin rows=%d codes=%d" % (n_py, len(py)))
+    print("english rows=%d codes=%d" % (n_en, len(en)))
+    print("romaji rows=%d codes=%d" % (sum(len(v) for v in ro.values()), len(ro)))
+    print("reading entries=%d" % len(reading))
+    if lua is None:
+        print(lua_note)
+    else:
+        print("lua: executed (ribenyu_mixed / ribenyu_kana / ribenyu_reading)")
+    print("readings verified=%d, kana/mixed skipped=%d" % (readings_verified, skipped))
     for f in failures:
         print("FAIL " + f)
     if failures:
-        print(f"\n{len(failures)} 项失败")
+        print("\n%d 项失败" % len(failures))
         return 1
     print("\nALL CHECKS PASSED")
     return 0

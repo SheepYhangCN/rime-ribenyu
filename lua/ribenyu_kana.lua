@@ -28,7 +28,7 @@ local function convert(s)
     if c == "-" then
       out[#out + 1] = "ー"
       i = i + 1
-    elseif c:match("[bcdfghjklmnpqrstvwxyz]") and s:sub(i + 1, i + 1) == c then
+    elseif c:match("[bcdfghjklmpqrstvwxyz]") and s:sub(i + 1, i + 1) == c then
       out[#out + 1] = "っ"
       i = i + 1
     elseif c == "n" and (i == n or not s:sub(i + 1, i + 1):match("[aeiouy]")) then

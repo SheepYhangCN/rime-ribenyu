@@ -23,14 +23,15 @@ end
 local function filter(input, env)
   local map = load()
   for cand in env:iter() do
+    local out = cand
     local r = map[cand.text]
     if r then
       local ok, shadow = pcall(ShadowCandidate, cand, cand.type, cand.text, r)
       if ok and shadow then
-        cand = shadow
+        out = shadow
       end
     end
-    yield(cand)
+    yield(out)
   end
 end
 
