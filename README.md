@@ -69,14 +69,14 @@ build-report.txt            最近一次构建的统计
 
 ```bash
 python tools/sources.py        # 下载 JMdict / Unihan 到 data/cache/
-python tools/build.py          # 全量：生成三个 dict + 两个 lua 词表 + build-report.txt
+python tools/build.py          # 全量：生成四个 dict + 两个 lua 词表 + build-report.txt
 python tools/build.py --core   # 精简模式（只保留权重 ≥ 400 的词条）
 python tools/build.py --limit 20000 --out build   # 小样本构建；--limit 必须配 --out，避免覆盖正式词库
 pip install lupa               # 可选：让测试直接执行 lua/ 下的代码
 python tests/check.py          # 离线回归：用例命中、读音注释、编码合法性、规模下限
 ```
 
-构建是确定性的：同样的输入数据与参数两次构建，六个产物（三个 dict、两个 lua 表、report）的 sha256 完全一致。`data/cache/`、`build/` 已被 `.gitignore` 忽略。
+构建是确定性的：同样的输入数据与参数两次构建，七个产物（四个 dict、两个 lua 表、report）的 sha256 完全一致。`data/cache/`、`build/` 已被 `.gitignore` 忽略。
 
 ## 测试
 

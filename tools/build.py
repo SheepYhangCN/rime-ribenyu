@@ -48,6 +48,7 @@ def norm_english(s):
 
 def build(limit=None, core=False, out=None):
     out = out or ROOT
+    os.makedirs(os.path.join(out, "lua"), exist_ok=True)
     rd = unihan.load()
     alias_table = alias.load()
 
@@ -66,7 +67,12 @@ def build(limit=None, core=False, out=None):
             if not pinyin.has_kanji(text):
                 continue
             codes = [" ".join(syl) for syl in pinyin.word_codes(text, rd)]
-            if not codes:
+            extras = []
+            for extra in alias_table.get(text, []):
+                c = extra.strip()
+                if c and len(c.replace(" ", "")) <= 40 and c not in codes:
+                    extras.append(c)
+            if not codes and not extras:
                 stats["no_reading"] += 1
                 continue
             stats["kanji_word"] += 1
@@ -77,10 +83,7 @@ def build(limit=None, core=False, out=None):
                 key = (text, c)
                 if w > py.get(key, 0):
                     py[key] = w
-            for extra in alias_table.get(text, []):
-                c = extra.strip()
-                if not c or len(c.replace(" ", "")) > 40:
-                    continue
+            for c in extras:
                 key = (text, c)
                 if w > alias_rows.get(key, 0):
                     alias_rows[key] = w
@@ -159,12 +162,8 @@ def build(limit=None, core=False, out=None):
             out[code] = lst[:per_code]
         return out
 
-    py_all = dict(py)
-    for (text, code), w in alias_rows.items():
-        if w > py_all.get((text, code), 0):
-            py_all[(text, code)] = w
-
-    words = top_codes(py_all, LEXICON_WORDS_CAP, 5, compact=True)
+    # 补码库是 CC BY-NC-SA，单独成文件；lua 词表只投影 BY-SA 的 py，避免许可证混流。
+    words = top_codes(py, LEXICON_WORDS_CAP, 5, compact=True)
     english = top_codes(en, EN_CAP, 2)
     keep = {t for lst in words.values() for t, _ in lst} | {t for lst in english.values() for t, _ in lst}
     lex_readings = {t: readings[t] for t in keep if readings.get(t) and t in readings}
@@ -199,7 +198,6 @@ def main(argv=None):
     if args.limit is not None and not args.out:
         ap.error("--limit 只是抽样自测，请同时用 --out build/test 指定输出目录，避免覆盖仓库里的正式词库")
     out = args.out or ROOT
-    os.makedirs(os.path.join(out, "lua"), exist_ok=True)
     build(limit=args.limit, core=args.core, out=out)
 
 
