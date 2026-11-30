@@ -24,6 +24,7 @@ class Readings:
         self.km = {}
         self.hy = {}
         self.variants = {}
+        self.fallback = {}   # 近似异体（仅在主读音缺失时使用）
 
     def char(self, ch):
         """按 km -> hy -> 变体 的顺序给出候选读音（去重）。"""
@@ -46,6 +47,18 @@ class Readings:
             if vcp in self.hy:
                 for part in self.hy[vcp].split(":", 1)[-1].split(","):
                     add(part)
+        if not out:
+            for vcp in self.fallback.get(cp, ()):
+                if vcp in self.km:
+                    add(self.km[vcp])
+                if vcp in self.hy:
+                    for part in self.hy[vcp].split(":", 1)[-1].split(","):
+                        add(part)
+        if not out:
+            # 兼容汉字/扩展区有时没有独立读音，按 NFKC 折回正字再查
+            nk = unicodedata.normalize("NFKC", ch)
+            if nk != ch and len(nk) == 1:
+                return self.char(nk)
         return out
 
 
@@ -69,10 +82,15 @@ def load():
         if len(parts) < 3:
             continue
         cp, field, value = parts[0], parts[1], parts[2]
+        target = None
         if field in ("kTraditionalVariant", "kSimplifiedVariant"):
-            r.variants.setdefault(cp, [])
+            target = r.variants
+        elif field in ("kSemanticVariant", "kZVariant", "kSpoofingVariant"):
+            target = r.fallback
+        if target is not None:
+            target.setdefault(cp, [])
             for v in value.split():
                 vcp = v.split("<")[0]
-                if vcp not in r.variants[cp]:
-                    r.variants[cp].append(vcp)
+                if vcp not in target[cp]:
+                    target[cp].append(vcp)
     return r

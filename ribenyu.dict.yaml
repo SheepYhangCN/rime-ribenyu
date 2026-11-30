@@ -14712,6 +14712,7 @@ columns:
 便坐	bian zuo	100
 便座	bian zuo	100
 弁座	bian zuo	100
+𰻞𰻞麺	biang biang mian	100
 標	biao	3000
 漂う	biao	3000
 表	biao	3000
@@ -24021,6 +24022,7 @@ columns:
 側坐核	ce zuo he	100
 側座核	ce zuo he	100
 梣	cen	100
+𩻛	cen	100
 涔々	cen cen	100
 涔涔	cen cen	100
 涔涔	cen qian	100
@@ -25335,6 +25337,7 @@ columns:
 覘く	chan	3000
 辿る	chan	3000
 顫える	chan	3000
+兔	chan	3000
 お産	chan	2000
 厘	chan	2000
 産み	chan	2000
@@ -30163,6 +30166,7 @@ columns:
 飾り	chi	3000
 飾る	chi	3000
 齒	chi	3000
+𠮟る	chi	3000
 うつし出す	chi	2000
 くり出す	chi	2000
 しめ出す	chi	2000
@@ -30658,6 +30662,9 @@ columns:
 鵄	chi	100
 黐	chi	100
 齣	chi	100
+𠮟	chi	100
+𠮟り	chi	100
+𠮟りつける	chi	100
 出埃及記	chi ai ji ji	100
 提案	chi an	3000
 治安	chi an	3000
@@ -30908,6 +30915,7 @@ columns:
 遅れ馳せながら	chi chi	100
 遅出	chi chi	100
 遅滞なく	chi chi	100
+𠮟𠮟	chi chi	100
 赤提灯	chi chi deng	100
 赤飾風鳥	chi chi feng niao	100
 出歯亀	chi chi gui	100
@@ -31154,6 +31162,7 @@ columns:
 出費	chi fei	2000
 叱り飛ばす	chi fei	100
 齣飛び	chi fei	100
+𠮟り飛ばす	chi fei	100
 赤翡翠	chi fei cui	100
 持ち分	chi fen	480
 持分	chi fen	480
@@ -31189,6 +31198,7 @@ columns:
 赤腹	chi fu	100
 赤膚	chi fu	100
 飾り付ける	chi fu	100
+𠮟り付ける	chi fu	100
 赤福餅	chi fu bing	100
 赤浮草	chi fu cao	100
 赤報隊	chi fu dui	100
@@ -31871,6 +31881,7 @@ columns:
 叱罵	chi ma	100
 持ち馬	chi ma	100
 赤馬	chi ma	100
+𠮟罵	chi ma	100
 翅脈	chi mai	100
 遅脈	chi mai	100
 赤龍	chi mang	100
@@ -32141,6 +32152,7 @@ columns:
 叱声	chi qing	100
 歯鯨	chi qing	100
 痴情	chi qing	100
+𠮟声	chi qing	100
 赤蜻蛉	chi qing ling	100
 出球	chi qiu	100
 恥丘	chi qiu	100
@@ -32322,6 +32334,7 @@ columns:
 熾盛	chi sheng	100
 遅生まれ	chi sheng	100
 離昇	chi sheng	100
+𠮟声	chi sheng	100
 出生地	chi sheng de	100
 出たとこ勝負	chi sheng fu	100
 出生過剰	chi sheng guo sheng	100
@@ -32540,9 +32553,12 @@ columns:
 出退勤	chi tui qin	100
 離脱	chi tuo	2000
 叱咜	chi tuo	300
+𠮟咜	chi tuo	300
 歯脱け	chi tuo	100
 叱咜激励	chi tuo ji li	100
+𠮟咜激励	chi tuo ji li	100
 叱咜激励	chi tuo jiao li	100
+𠮟咜激励	chi tuo jiao li	100
 赤の他人	chi tuo ren	100
 離脱症状	chi tuo zheng zhuang	100
 赤蛙	chi wa	100
@@ -33072,7 +33088,9 @@ columns:
 叱責	chi ze	100
 尺沢	chi ze	100
 尺澤	chi ze	100
+𠮟責	chi ze	100
 叱咤	chi zha	300
+𠮟咤	chi zha	300
 ごまめの歯軋り	chi zha	100
 出札	chi zha	100
 恥ずかし乍ら	chi zha	100
@@ -33084,11 +33102,14 @@ columns:
 赤札	chi zha	100
 出札掛	chi zha gua	100
 叱咤激励	chi zha ji li	100
+𠮟咤激励	chi zha ji li	100
 叱咤激励	chi zha jiao li	100
+𠮟咤激励	chi zha jiao li	100
 出札口	chi zha kou	100
 出札所	chi zha suo	100
 勅祭	chi zhai	100
 叱責	chi zhai	100
+𠮟責	chi zhai	100
 勅祭社	chi zhai she	100
 出展	chi zhan	2000
 持ち点	chi zhan	100
@@ -33139,6 +33160,7 @@ columns:
 出征	chi zheng	400
 叱正	chi zheng	100
 痴ほう症	chi zheng	100
+𠮟正	chi zheng	100
 出征軍	chi zheng jun	100
 出征軍人	chi zheng jun ren	100
 恥知らず	chi zhi	3000
@@ -42770,9 +42792,9 @@ columns:
 大阪国際女子大学	da ban guo ji nv zi da hua	100
 大阪国際女子大学	da ban guo ji nv zi da xue	100
 大阪国際女子大学	da ban guo ji nv zi dai xue	100
-大阪河﨑リハビリテーション大学	da ban he da hua	100
-大阪河﨑リハビリテーション大学	da ban he da xue	100
-大阪河﨑リハビリテーション大学	da ban he dai xue	100
+大阪河﨑リハビリテーション大学	da ban he qi da hua	100
+大阪河﨑リハビリテーション大学	da ban he qi da xue	100
+大阪河﨑リハビリテーション大学	da ban he qi dai xue	100
 大阪会議	da ban hui yi	100
 大阪機工	da ban ji gong	100
 大坂夏の陣	da ban jia zhen	100
@@ -77583,7 +77605,6 @@ columns:
 飛びはねる	fei	100
 飛んで	fei	100
 鯡	fei	100
-𠮟り飛ばす	fei	100
 肺癌	fei ai	100
 廃案	fei an	2000
 非安定マルチバイブレータ	fei an ding	100
@@ -83717,7 +83738,6 @@ columns:
 麬	fu	100
 麸	fu	100
 ＤＶ夫	fu	100
-𠮟り付ける	fu	100
 腹案	fu an	100
 俯仰	fu ang	100
 俯仰角	fu ang jiao	100
@@ -126386,6 +126406,7 @@ columns:
 ＴＶゲーム機	ji	100
 Ｕｎｉｘ系	ji	100
 Ｖ系	ji	100
+𧐐	ji	100
 几案	ji an	100
 机案	ji an	100
 汲み干す	ji an	100
@@ -130091,6 +130112,7 @@ columns:
 技術基準適合	ji shu ji zhun shi he	100
 技術基準	ji shu ji zhuo	100
 吉野家	ji shu jia	100
+𠮷野家	ji shu jia	100
 技術検討	ji shu jian tao	100
 技術講習	ji shu jiang xi	100
 技術交換	ji shu jiao huan	100
@@ -131399,8 +131421,10 @@ columns:
 吉野朝時代	ji ye chao shi dai	100
 吉野家	ji ye jia	100
 機業家	ji ye jia	100
+𠮷野家	ji ye jia	100
 吉野家	ji ye jie	100
 機業家	ji ye jie	100
+𠮷野家	ji ye jie	100
 吉野時代	ji ye shi dai	100
 吉野朝時代	ji ye zhao shi dai	100
 肌衣	ji yi	3000
@@ -139137,7 +139161,6 @@ columns:
 激安店	jiao an dian	100
 激昂	jiao ang	100
 驕傲	jiao ao	100
-咬𠺕吧	jiao ba	100
 脚抜け	jiao ba	100
 激白	jiao bai	100
 皎白	jiao bai	100
@@ -143902,6 +143925,7 @@ columns:
 １０進	jin	100
 １６進	jin	100
 １８禁	jin	100
+𩻛	jin	100
 金鉗	jin an	100
 金襖子	jin ao zi	100
 錦襖子	jin ao zi	100
@@ -168725,6 +168749,7 @@ columns:
 裏情	li qing	100
 裏情報	li qing bao	100
 励声叱咤	li qing chi zha	100
+励声𠮟咤	li qing chi zha	100
 狸親父	li qing fu	100
 裏情報	li qing fu	100
 里親会	li qing hui	100
@@ -168735,7 +168760,6 @@ columns:
 瀝青炭	li qing tan	100
 瀝青岩	li qing yan	100
 励声一番	li qing yi fan	100
-励声𠮟咤	li qing zha	100
 立秋	li qiu	100
 豊の秋	li qiu	100
 理屈	li qu	3000
@@ -169004,13 +169028,13 @@ columns:
 豊生	li sheng	100
 離昇	li sheng	100
 励声叱咤	li sheng chi zha	100
+励声𠮟咤	li sheng chi zha	100
 理に勝って非に落ちる	li sheng fei la	100
 理に勝って非に落ちる	li sheng fei luo	100
 力勝負	li sheng fu	100
 励声叱咤	li sheng hua zha	100
 励声一番	li sheng yi bo	100
 励声一番	li sheng yi fan	100
-励声𠮟咤	li sheng zha	100
 力試し	li shi	3000
 歴史	li shi	3000
 歷史	li shi	3000
@@ -180237,7 +180261,6 @@ columns:
 驀ら	ma	100
 麻しん	ma	100
 麻ひも	ma	100
-𠮟罵	ma	100
 馬鞍	ma an	100
 馬並み	ma ban	100
 馬幇	ma bang	100
@@ -180345,12 +180368,12 @@ columns:
 馬飛	ma fei	100
 馬飛び	ma fei	100
 馬糞	ma fen	100
-馬糞塚	ma fen	100
 馬糞海胆	ma fen hai dan	100
 馬糞海胆	ma fen hai tan	100
 馬糞鷹	ma fen ying	100
 馬糞紙	ma fen zhi	100
 馬糞塚	ma fen zhong	100
+馬糞塚	ma fen zhong	100
 麻幹	ma gan	100
 麻幹花	ma gan hua	100
 麻綱	ma gang	100
@@ -185454,6 +185477,7 @@ columns:
 摩する	mi	100
 摩れ	mi	100
 摩れる	mi	100
+桛糸	mi	100
 樒	mi	100
 爾	mi	100
 爾ら	mi	100
@@ -186854,7 +186878,6 @@ columns:
 麺つゆ	mian	100
 Ａ面	mian	100
 Ｂ面	mian	100
-𰻞𰻞麺	mian	100
 綿埃	mian ai	100
 面謁	mian ai	100
 冥暗	mian an	100
@@ -211549,6 +211572,7 @@ columns:
 碕	qi	2000
 示し	qi	2000
 饑え	qi	2000
+﨑	qi	2000
 ２期	qi	2000
 これ迄	qi	800
 ぶち切れ	qi	800
@@ -219579,7 +219603,6 @@ columns:
 焦らずに	qiao	100
 焦れったい	qiao	100
 焦れる	qiao	100
-雀𪀚	qiao	100
 鞘とり	qiao	100
 硝安	qiao an	100
 雀の稗	qiao bai	100
@@ -219829,6 +219852,7 @@ columns:
 もとの鞘に収まる	qiao shou	100
 巧手	qiao shou	100
 焦がれ死に	qiao si	100
+雀𪀚	qiao song	100
 愁訴	qiao su	100
 硝酸	qiao suan	630
 硝酸アンモニウム	qiao suan	100
@@ -222217,7 +222241,6 @@ columns:
 鯨ろう	qing	100
 黥	qing	100
 黥く	qing	100
-𠮟声	qing	100
 親愛	qing ai	3000
 情愛	qing ai	360
 清い愛	qing ai	100
@@ -228757,7 +228780,6 @@ columns:
 缺け	que	100
 闋	que	100
 闕け	que	100
-雀𪀚	que	100
 鵲	que	100
 雀の稗	que bai	100
 雀百まで	que bai	100
@@ -229022,6 +229044,7 @@ columns:
 決死隊	que si dui	100
 決死の覚悟	que si jue wu	100
 決死行	que si xing	100
+雀𪀚	que song	100
 決算	que suan	3000
 確かめ算	que suan	100
 確め算	que suan	100
@@ -253734,7 +253757,6 @@ columns:
 聖なる	sheng	100
 聖ニコラス	sheng	100
 １勝	sheng	100
-𠮟声	sheng	100
 声が嗄れる	sheng a	100
 生干	sheng an	100
 生干し	sheng an	100
@@ -264661,6 +264683,7 @@ columns:
 ゆずり受ける	shou	480
 首すじ	shou	480
 手みやげ	shou	420
+㐂寿	shou	400
 手まねき	shou	400
 授かる	shou	400
 熟し	shou	360
@@ -268591,7 +268614,6 @@ columns:
 暑夏	shu jia	100
 書き加える	shu jia	100
 梳き鋏	shu jia	100
-𠮷野家	shu jia	100
 鼠の嫁入り	shu jia ru	100
 束の間	shu jian	3000
 透き間	shu jian	3000
@@ -273215,6 +273237,7 @@ columns:
 斯ほど	si	100
 斯や	si	100
 析	si	100
+桛糸	si	100
 死してのちやむ	si	100
 死す	si	100
 死すべき	si	100
@@ -291715,6 +291738,7 @@ columns:
 突つく	tu	3000
 菟	tu	3000
 途	tu	3000
+兔	tu	3000
 余りに	tu	2000
 吐きけ	tu	2000
 塗りかえる	tu	2000
@@ -294271,7 +294295,6 @@ columns:
 託す	tuo	3000
 脱する	tuo	2000
 他にも	tuo	800
-𠮟咜	tuo	300
 託ける	tuo	200
 かぶとを脱ぐ	tuo	100
 くつ脱ぎ	tuo	100
@@ -294505,7 +294528,6 @@ columns:
 脱ドル化	tuo huo	100
 脱化石燃料	tuo huo shi ran liao	100
 妥結	tuo ji	3000
-𠮟咜激励	tuo ji li	100
 他家	tuo jia	100
 他薦	tuo jian	400
 他見	tuo jian	100
@@ -294513,7 +294535,6 @@ columns:
 脱却	tuo jiao	2000
 他教	tuo jiao	100
 脱教	tuo jiao	100
-𠮟咜激励	tuo jiao li	100
 妥結	tuo jie	3000
 他界	tuo jie	300
 税金	tuo jin	3000
@@ -320495,7 +320516,6 @@ columns:
 爻	xiao	100
 狡	xiao	100
 狡ける	xiao	100
-痟𤸎	xiao	100
 笑いあう	xiao	100
 笑いかける	xiao	100
 笑いくずれる	xiao	100
@@ -321390,6 +321410,7 @@ columns:
 効果線	xiao guo xian	100
 効果音	xiao guo yin	100
 小蝦	xiao ha	100
+痟𤸎	xiao hai	100
 小孩児	xiao hai er	100
 小海老	xiao hai lao	100
 小海雀	xiao hai qiao	100
@@ -321673,6 +321694,7 @@ columns:
 小考	xiao kao	100
 小刻み	xiao ke	2000
 消渇	xiao ke	100
+痟𤸎	xiao ke	100
 小刻み	xiao kei	2000
 小孔	xiao kong	100
 暁の空	xiao kong	100
@@ -343707,7 +343729,6 @@ columns:
 鰩	yao	100
 鷂	yao	100
 ＯＴＣ薬	yao	100
-咬𠺕吧	yao ba	100
 腰が抜ける	yao ba	100
 腰を抜かす	yao ba	100
 腰抜かす	yao ba	100
@@ -344043,6 +344064,7 @@ columns:
 薬練	yao lian	100
 猶良い	yao liang	100
 薬量	yao liang	100
+咬𠺕吧	yao liao ba	100
 遥任	yao lin	100
 要領	yao ling	3000
 幼齢	yao ling	100
@@ -344062,6 +344084,8 @@ columns:
 要領良く	yao ling liang	100
 要領書	yao ling shu	100
 要冷蔵	yao ling zang	100
+咬𠺕吧	yao liu ba	100
+咬𠺕吧	yao liu pa	100
 揺り篭	yao long	3000
 揺り籠	yao long	3000
 揺篭	yao long	3000
@@ -344116,7 +344140,6 @@ columns:
 約諾	yao nuo	100
 幼女	yao nv	660
 妖女	yao nv	100
-咬𠺕吧	yao pa	100
 腰弁	yao pan	100
 腰板	yao pan	100
 陶盤	yao pan	100
@@ -345233,7 +345256,6 @@ columns:
 夜稼ぎ	ye jia	100
 曳き家	ye jia	100
 曳家	ye jia	100
-𠮷野家	ye jia	100
 夜間	ye jian	3000
 夜前	ye jian	100
 業前	ye jian	100
@@ -345280,7 +345302,6 @@ columns:
 曳き家	ye jie	100
 曳家	ye jie	100
 業界アナリスト	ye jie	100
-𠮷野家	ye jie	100
 業界標準	ye jie biao zhun	100
 業界標準アーキテクチャ	ye jie biao zhun	100
 業界標準化	ye jie biao zhun hua	100
@@ -346369,6 +346390,7 @@ columns:
 翳り	yi	2000
 藝	yi	2000
 衣	yi	2000
+﨑	yi	2000
 １億	yi	2000
 １００億	yi	2000
 義	yi	1410
@@ -370024,6 +370046,7 @@ columns:
 ご遠慮下さい	yuan lv xia	800
 遠慮勝ち	yuan lv xing	100
 遠慮の塊	yuan lv yue	100
+猿麻桛	yuan ma	100
 元売	yuan mai	100
 元売り	yuan mai	100
 怨みを買う	yuan mai	100
@@ -375823,7 +375846,6 @@ columns:
 責めつける	ze	100
 責めなじる	ze	100
 ２択	ze	100
-𠮟責	ze	100
 沢庵	ze an	300
 仄暗い	ze an	100
 沢庵漬	ze an se	100
@@ -376384,7 +376406,6 @@ columns:
 囃	zha	690
 詐り	zha	690
 詐る	zha	420
-𠮟咤	zha	300
 お札	zha	100
 さり乍ら	zha	100
 そう囃	zha	100
@@ -376494,9 +376515,7 @@ columns:
 札幌医科大学	zha huang yi ke dai xue	100
 ブドウ搾り機	zha ji	100
 搾り機	zha ji	100
-𠮟咤激励	zha ji li	100
 炸醤麺	zha jiang mian	100
-𠮟咤激励	zha jiao li	100
 搾精	zha jing	100
 箚青	zha jing	100
 喋り捲る	zha juan	100
@@ -376667,7 +376686,6 @@ columns:
 責めたてる	zhai	100
 責めつける	zhai	100
 責めなじる	zhai	100
-𠮟責	zhai	100
 タイコンデロガ砦包囲戦	zhai bao tong zhan	100
 斎服	zhai bi	100
 斎部	zhai bu	100
@@ -382739,7 +382757,6 @@ columns:
 貞	zheng	100
 鉦たたき	zheng	100
 鯖トラ	zheng	100
-𠮟正	zheng	100
 承安	zheng an	100
 正安	zheng an	100
 争覇	zheng ba	100

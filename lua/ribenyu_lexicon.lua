@@ -9878,6 +9878,7 @@ biangai	便蓋	100
 biangai	変改	100
 biangaibu	弁蓋部	100
 biangaipou	弁蓋部	100
+biangbiangmian	𰻞𰻞麺	100
 biange	変革	2000
 biange	便蓋	100
 biange	変格	100
@@ -19825,6 +19826,7 @@ cemou	策謀	420
 cemu	側木	100
 cemu	側目	100
 cen	梣	100
+cen	𩻛	100
 cencen	涔々	100
 cencen	涔涔	100
 ceng	曽て	3000
@@ -25140,6 +25142,7 @@ chifazhongxingzi	遅発中性子	100
 chifei	出費	2000
 chifei	齣飛び	100
 chifei	叱り飛ばす	100
+chifei	𠮟り飛ばす	100
 chifeicui	赤翡翠	100
 chifen	持分	480
 chifen	持ち分	480
@@ -25695,6 +25698,7 @@ chilvtuan	赤い旅団	100
 chima	出馬	2000
 chima	叱罵	100
 chima	赤馬	100
+chima	𠮟罵	100
 chima	持ち馬	100
 chimai	翅脈	100
 chimai	遅脈	100
@@ -25911,6 +25915,7 @@ chiqin	提琴	100
 chiqing	叱声	100
 chiqing	歯鯨	100
 chiqing	痴情	100
+chiqing	𠮟声	100
 chiqingling	赤蜻蛉	100
 chiqinri	出勤日	100
 chiqinshijian	出勤時間	100
@@ -26055,7 +26060,7 @@ chisheng	出生	3000
 chisheng	叱声	100
 chisheng	熾盛	100
 chisheng	離昇	100
-chisheng	出盛り	100
+chisheng	𠮟声	100
 chishengde	出生地	100
 chishengfu	出たとこ勝負	100
 chishengguosheng	出生過剰	100
@@ -26247,9 +26252,12 @@ chitui	歯脱け	100
 chituiqin	出退勤	100
 chituo	離脱	2000
 chituo	叱咜	300
+chituo	𠮟咜	300
 chituo	歯脱け	100
 chituojiaoli	叱咜激励	100
+chituojiaoli	𠮟咜激励	100
 chituojili	叱咜激励	100
+chituojili	𠮟咜激励	100
 chituoren	赤の他人	100
 chituozhengzhuang	離脱症状	100
 chitupin	出土品	600
@@ -26669,17 +26677,21 @@ chizaoyan	歯槽炎	100
 chize	叱責	100
 chize	尺沢	100
 chize	尺澤	100
+chize	𠮟責	100
 chizha	叱咤	300
+chizha	𠮟咤	300
 chizha	出札	100
 chizha	持札	100
 chizha	赤冊	100
-chizha	赤札	100
 chizhagua	出札掛	100
 chizhai	勅祭	100
 chizhai	叱責	100
+chizhai	𠮟責	100
 chizhaishe	勅祭社	100
 chizhajiaoli	叱咤激励	100
+chizhajiaoli	𠮟咤激励	100
 chizhajili	叱咤激励	100
+chizhajili	𠮟咤激励	100
 chizhakou	出札口	100
 chizhan	出展	2000
 chizhan	赤点	100
@@ -26720,6 +26732,7 @@ chizhen	滞陣	100
 chizhen	ウソから出た真	100
 chizheng	出征	400
 chizheng	叱正	100
+chizheng	𠮟正	100
 chizheng	痴ほう症	100
 chizhengjun	出征軍	100
 chizhengjunren	出征軍人	100
@@ -30232,7 +30245,6 @@ chuncuicaishizhuxi	純粋菜食主義	100
 chuncuicaishizhuyi	純粋菜食主義	100
 chuncuicaisizhuyi	純粋菜食主義	100
 chuncuiguanshu	純粋関数	100
-chuncuiguanshuo	純粋関数	100
 chundou	春闘	2000
 chundou	鶉豆	100
 chundu	純度	2000
@@ -76445,7 +76457,7 @@ shujia	書家	2000
 shujia	書架	400
 shujia	暑夏	100
 shujia	梳き鋏	100
-shujia	𠮷野家	100
+shujia	書き加える	100
 shujian	透間	3000
 shujian	束の間	3000
 shujian	透き間	3000
@@ -86171,6 +86183,7 @@ xiaokang	小康	2000
 xiaokang	小糠	100
 xiaoke	小刻み	2000
 xiaoke	消渇	100
+xiaoke	痟𤸎	100
 xiaokei	小刻み	2000
 xiaokou	小口	2000
 xiaokou	号口	100
@@ -173039,6 +173052,7 @@ zoom-lens	ズームレンズ	600
 書き分け	かきわけ
 書き分ける	かきわける
 書き初め	かきぞめ
+書き加える	かきくわえる
 書き取り	かきとり
 書き取る	かきとる
 書き味	かきあじ
@@ -183344,6 +183358,7 @@ zoom-lens	ズームレンズ	600
 痛電	いたでん
 痛風	つうふう
 痛飲	つういん
+痟𤸎	しょうかち
 痢病	りびょう
 痩せ土	やせつち
 痩せ地	やせち
@@ -206483,6 +206498,16 @@ zoom-lens	ズームレンズ	600
 ｈ指数	えいちしすう
 ｔｏ不定詞	つーふていし
 ｗｅｂ予約	うぇぶよやく
-𠮷野家	よしのや
+𠮟り飛ばす	しかりとばす
+𠮟咜	しった
+𠮟咜激励	しったげきれい
+𠮟咤	しった
+𠮟咤激励	しったげきれい
+𠮟声	しっせい
+𠮟正	しっせい
+𠮟罵	しつば
+𠮟責	しっせき
+𩻛	めいただき
+𰻞𰻞麺	びゃんびゃんめん
 ]==],
 }

@@ -132,6 +132,8 @@ def build(limit=None, core=False, out=None):
     if core:
         py = {k: v for k, v in py.items() if v >= 400}
         ro = {k: v for k, v in ro.items() if v >= 400}
+        en = {k: v for k, v in en.items() if v >= 400}
+        alias_rows = {k: v for k, v in alias_rows.items() if v >= 400}
 
     n_alias = emit.write_dict(os.path.join(out, "ribenyu_alias.dict.yaml"), "ribenyu_alias",
                               [(t, c, w) for (t, c), w in alias_rows.items()])

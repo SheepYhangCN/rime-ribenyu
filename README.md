@@ -61,7 +61,7 @@ build-report.txt            最近一次构建的统计
 | 英文 | JMdict 中标注了英文来源的外来语原文；含连字符的词直接按 `-` | `schedule` → スケジュール，`ice-cream` → アイスクリーム |
 | 混打 | 最长拼音前缀 + 最长英文后缀，两边都查不到时英文原样上屏 | `liuxueshengvisa` → 留学生ビザ |
 
-候选列表里，拼音/罗马字命中的词条右侧会显示假名读音；按空格或数字选词，`Esc` 取消。
+候选列表里，拼音/罗马字命中的词条右侧会显示假名读音；按空格或数字选词，`Esc` 取消。读音注释与混打依赖 `lua/ribenyu_lexicon.lua` 的规模上限（拼音/罗马字取权重最高的 5 万个编码，英文 1.5 万个），超出上限的冷僻词仍能正常打出，只是不带注释、也不参与混打切分。
 
 ## 从源码构建
 
@@ -70,7 +70,7 @@ build-report.txt            最近一次构建的统计
 ```bash
 python tools/sources.py        # 下载 JMdict / Unihan 到 data/cache/
 python tools/build.py          # 全量：生成四个 dict + 两个 lua 词表 + build-report.txt
-python tools/build.py --core   # 精简模式（只保留权重 ≥ 400 的词条）
+python tools/build.py --core   # 精简模式：四个词库都只保留权重 ≥ 400 的词条
 python tools/build.py --limit 20000 --out build   # 小样本构建；--limit 必须配 --out，避免覆盖正式词库
 pip install lupa               # 可选：让测试直接执行 lua/ 下的代码
 python tests/check.py          # 离线回归：用例命中、读音注释、编码合法性、规模下限
@@ -98,3 +98,4 @@ python tests/check.py          # 离线回归：用例命中、读音注释、�
 - 词库覆盖取决于 JMdict：词典里没有的词打不出来，英文外来语只收录 JMdict 标注了英文来源的片假名词。
 - 排序依赖权重（JMdict 的 `nf`、`ichi1`、`news1` 等），并非按使用频率精确拟合。
 - 片假名长音写作 `-` 的编码需要输入 `-`；键盘上 `-` 已被 speller 占用，不会再输出破折号。
+- 少数日本专用兼容汉字（如 U+FA1F 髙）在 Unihan 里没有普通话读音，也没有可映射的正字，编码会略过该音节（如 上髙 → `shang`）；这类词可以改用罗马字输入。
