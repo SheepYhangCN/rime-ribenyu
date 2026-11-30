@@ -94,13 +94,13 @@ def main():
         lua_note = "SKIP Lua 覆盖（%s: %s）" % (exc.__class__.__name__, exc)
 
     failures = []
-    skipped = 0
+    kana_skipped = 0
     readings_verified = 0
 
     for kind, inp, expected, expected_reading in load_cases():
         if kind == "kana":
             if lua is None:
-                skipped += 1
+                kana_skipped += 1
                 continue
             got = [c["text"] for c in lua.translate("ribenyu_kana", inp)]
             if expected not in got:
@@ -171,7 +171,8 @@ def main():
         print(lua_note)
     else:
         print("lua: executed (ribenyu_mixed / ribenyu_kana / ribenyu_reading)")
-    print("readings verified=%d, kana/mixed skipped=%d" % (readings_verified, skipped))
+    print("readings verified=%d, kana skipped=%d, mixed model=%s"
+          % (readings_verified, kana_skipped, "lua" if lua else "python"))
     for f in failures:
         print("FAIL " + f)
     if failures:

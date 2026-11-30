@@ -53,3 +53,20 @@ def sha256(path):
         for chunk in iter(lambda: f.read(1 << 20), b""):
             h.update(chunk)
     return h.hexdigest()
+
+
+def main(argv=None):
+    """下载并打印各数据源的路径、大小与 sha256（已缓存则跳过下载）。"""
+    names = (argv if argv is not None else sys.argv[1:]) or list(SOURCES)
+    unknown = [n for n in names if n not in SOURCES]
+    if unknown:
+        print(f"[sources] unknown source: {', '.join(unknown)}; choose from {', '.join(SOURCES)}", file=sys.stderr)
+        return 2
+    for name in names:
+        path = fetch(name)
+        print(f"{name}\t{path}\t{os.path.getsize(path)}\t{sha256(path)}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
