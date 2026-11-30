@@ -1,0 +1,31 @@
+# 输入	期望上屏	期望读音注释（可空）
+# kind: pinyin(汉字词，输入=普通话拼音连写) / en(外来语，输入=英文) / romaji(罗马字) / mixed(混打)
+pinyin	jiankangbaoxian	健康保険	けんこうほけん
+pinyin	mianjie	面接	めんせつ
+pinyin	lvxing	旅行	りょこう
+pinyin	shishi	仕事	しごと
+pinyin	nengli	能力	のうりょく
+pinyin	xinwen	新聞	しんぶん
+pinyin	bingyuan	病院	びょういん
+pinyin	xuexiao	学校	がっこう
+pinyin	liaoli	料理	りょうり
+pinyin	dianhua	電話	でんわ
+pinyin	shenghuo	生活	せいかつ
+pinyin	shijian	時間	じかん
+pinyin	huishe	会社	かいしゃ
+pinyin	lin	隣	となり
+pinyin	rensheng	人生	じんせい
+pinyin	wenhua	文化	ぶんか
+en	visa	ビザ	びざ
+en	menu	メニュー	めにゅー
+en	card	カード	かーど
+en	schedule	スケジュール	すけじゅーる
+en	cancel	キャンセル	きゃんせる
+en	hotel	ホテル	ほてる
+romaji	desu	です	
+romaji	gakkou	学校	がっこう
+romaji	toukyou	東京	とうきょう
+mixed	liuxueshengvisa	留学生ビザ	
+mixed	zailiucard	在留カード	
+mixed	shengyouevent	声優イベント	
+mixed	qijianxiandingmenu	期間限定メニュー	

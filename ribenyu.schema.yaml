@@ -1,0 +1,89 @@
+# Rime schema: rime-ribenyu
+# 拼音出日文汉字，英语出片假名，罗马字出假名。
+# 代码 GPL-3.0；词库数据由 JMdict（CC BY-SA 4.0）与 Unihan 生成，见 LICENSE-DATA.md。
+schema:
+  schema_id: ribenyu
+  name: 日本语
+  version: "0.1.0"
+  author:
+    - rime-ribenyu
+  description: |
+    拼音打日文汉字（候选带假名读音）、英文打片假名、罗马字打假名，可混打。
+    例：jiankangbaoxian → 健康保険，schedule → スケジュール，liuxueshengvisa → 留学生ビザ。
+  dependencies: []
+
+switches:
+  - name: ascii_mode
+    reset: 0
+    states:
+      - 日文
+      - 西文
+  - name: ascii_punct
+    reset: 0
+    states:
+      - 。，
+      - ．，
+
+engine:
+  processors:
+    - ascii_composer
+    - recognizer
+    - key_binder
+    - speller
+    - punctuator
+    - selector
+    - navigator
+    - express_editor
+  segmentors:
+    - ascii_segmentor
+    - matcher
+    - abc_segmentor
+    - punct_segmentor
+    - fallback_segmentor
+  translators:
+    - punct_translator
+    - script_translator
+    - table_translator@english
+    - table_translator@romaji
+    - lua_translator@ribenyu_kana
+    - lua_translator@ribenyu_mixed
+  filters:
+    - lua_filter@ribenyu_reading
+    - uniquifier
+
+speller:
+  alphabet: zyxwvutsrqponmlkjihgfedcba
+  initials: zyxwvutsrqponmlkjihgfedcba
+  delimiter: " '"
+  max_code_length: 60
+  algebra:
+    - xform/ü/v/
+    - derive/^([jqxy])u$/$1v/
+
+translator:
+  dictionary: ribenyu
+  enable_user_dict: true
+  enable_encoder: true
+  encode_commit_history: true
+  max_phrase_length: 6
+  spelling_hints: 0
+
+english:
+  dictionary: ribenyu_en
+  enable_sentence: false
+  enable_completion: false
+  enable_user_dict: false
+  spelling_hints: 0
+
+romaji:
+  dictionary: ribenyu_romaji
+  enable_sentence: false
+  enable_completion: false
+  enable_user_dict: false
+  spelling_hints: 0
+
+punctuator:
+  import_preset: default
+
+key_binder:
+  import_preset: default
