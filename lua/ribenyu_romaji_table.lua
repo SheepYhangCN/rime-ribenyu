@@ -102,12 +102,14 @@ tya	てゃ
 tyo	てょ
 tyu	てゅ
 u	う
-va	ゔゃ
-vo	ゔょ
+va	ゔぁ
+ve	ゔぇ
+vi	ゔぃ
+vo	ゔぉ
 vu	ゔ
 wa	わ
 wo	を
-wu	うゅ
+wu	う
 ya	や
 yo	よ
 yu	ゆ

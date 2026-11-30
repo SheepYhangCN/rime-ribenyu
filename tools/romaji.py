@@ -58,6 +58,10 @@ def romanize(kana):
                 out.append(out[-1][-1])
             i += 1
             continue
+        if ch == "ゔ" and nxt in ("ぁ", "ぃ", "ぅ", "ぇ", "ぉ"):
+            out.append("v" + {"ぁ": "a", "ぃ": "i", "ぅ": "u", "ぇ": "e", "ぉ": "o"}[nxt])
+            i += 2
+            continue
         if ch in STEM and nxt in GLIDE:
             out.append(STEM[ch] + GLIDE[nxt])
             i += 2
@@ -83,8 +87,14 @@ def kana_table():
             continue
         rev.setdefault(r, kana)
     for kana, stem in STEM.items():
+        if kana in ("う", "ゔ"):
+            continue
         for small, vowel in GLIDE.items():
             rev.setdefault(stem + vowel, kana + small)
+    # ヴァ行与 wu：不能由 う/ゔ 词干拗音推导，单独补齐
+    for roman, kana in (("va", "ゔぁ"), ("vi", "ゔぃ"), ("ve", "ゔぇ"),
+                        ("vo", "ゔぉ"), ("wu", "う")):
+        rev.setdefault(roman, kana)
     return [(r, k) for r, k in rev.items()]
 
 

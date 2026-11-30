@@ -37,6 +37,9 @@ local function convert(s)
     elseif c:match("[bcdfghjklmpqrstvwxyz]") and s:sub(i + 1, i + 1) == c then
       out[#out + 1] = "っ"
       i = i + 1
+    elseif c == "n" and s:sub(i + 1, i + 1) == "'" then
+      out[#out + 1] = "ん"
+      i = i + 2
     elseif c == "n" and (i == n or not s:sub(i + 1, i + 1):match("[aeiouy]")) then
       out[#out + 1] = "ん"
       i = i + 1
