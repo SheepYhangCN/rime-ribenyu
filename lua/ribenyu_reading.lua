@@ -30,7 +30,9 @@ local function filter(input, env)
   local map = load()
   local raw = ""
   if env and env.engine and env.engine.context and env.engine.context.input then
-    raw = env.engine.context.input:gsub("%s+", "")
+    -- 方案 speller/delimiter 是 " '"，空格和单引号都是合法分音节符，
+    -- 两种都要去掉才能查到紧凑编码下的逐码读音（如 ch'usheng）。
+    raw = env.engine.context.input:gsub("[%s']+", "")
   end
   -- filter 的第一个参数是候选项列表（Translation）：用 input:iter() 遍历。
   -- env 上只有 engine/path，没有 iter；写成 env:iter() 会在每次按键时

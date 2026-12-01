@@ -313,6 +313,20 @@ def main():
                 continue
         readings_verified += 1
 
+    # 单引号也是合法的分音节符（speller/delimiter 是 " '"），filter 归一化必须
+    # 把单引号和空格一起去掉，否则同形异读词（逐码记读音）按单引号分音节时查不到注释。
+    if lua is not None:
+        per_code = sorted((t, c) for (t, c) in reading if c)
+        if per_code:
+            text, code = per_code[0]
+            half = len(code) // 2
+            raw = code[:half] + "'" + code[half:]
+            filtered = lua.filter("ribenyu_reading", text, raw)
+            comment = filtered[0]["comment"] if filtered else None
+            if comment != reading[(text, code)]:
+                failures.append("[filter] %s 按单引号分音节（%s）注释 %r != %r"
+                                % (text, raw, comment, reading[(text, code)]))
+
     def check_codes(table, pattern, name):
         bad = [c for c in table if not re.match(pattern, c)]
         if bad:

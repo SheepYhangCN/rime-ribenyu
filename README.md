@@ -50,7 +50,7 @@ build-report.txt            最近一次构建的统计
    `ribenyu.schema.yaml`、`ribenyu_en.schema.yaml`、`ribenyu_romaji.schema.yaml`、`ribenyu.dict.yaml`、`ribenyu_alias.dict.yaml`、`ribenyu_romaji.dict.yaml`、`ribenyu_en.dict.yaml`，以及整个 `lua/` 目录（保持目录名为 `lua`）。
    两个 `ribenyu_*.schema.yaml` 是**依赖方案**：它们不出现在方案选单里，作用只是让部署器去编译 `ribenyu_en` / `ribenyu_romaji` 这两本词典，不能漏。
 3. 把 `default.custom.yaml.snippet` 里的内容合并进 `default.custom.yaml` 的 `patch` 节点，把 `ribenyu` 加进 `schema_list`。若你已经在用 rime-ice，只需加一行 `- schema: ribenyu`，不要整段覆盖。
-4. 重新部署（Weasel：右键托盘图标 →「重新部署」；鼠须管：菜单 →「重新部署」）。首次部署要编译三本词典（约 40 万 + 6 万 + 31 万条），**可能要好几分钟**，中途不要关掉；部署完成后跑一次 `python tests/deploy_check.py` 确认 `build/` 里三本 `table.bin` 都在。
+4. 重新部署（Weasel：右键托盘图标 →「重新部署」；鼠须管：菜单 →「重新部署」）。首次部署要编译三本词典（约 40 万 + 6 万 + 33 万条），**可能要好几分钟**，中途不要关掉；部署完成后跑一次 `python tests/deploy_check.py` 确认 `build/` 里三本 `table.bin` 都在。
 5. 用 `F4` 之类的方式切换到「日本语」，按下面的「用法」冒烟。
 
 本方案不依赖 rime-ice，只用到 Rime 自带的 `default` 预设（标点、按键绑定），因此单独安装也能运行。
@@ -62,7 +62,7 @@ build-report.txt            最近一次构建的统计
 | 输入 | 说明 | 例子 |
 | --- | --- | --- |
 | 拼音 | 日文汉字词的普通话读音连写；ü 用 `v` | `jiankangbaoxian` → 健康保険，`lvxing` → 旅行 |
-| 罗马字 | 平文式/训令式混排，长音可写 `ou`/`oo`（按主码），也可用 `-` 表示长音；Hepburn 的 `tch` 促音（`matchi`）与 `m` 拨音（`shimbun`）同样支持；扩展片假名按赫本式拼写，`fa`/`fi`/`fe`/`fo`、`wi`/`we`、`ti`/`di`、`tsa`/`tsi`/`tse`/`tso`、`she`/`je`/`che` 等均可直接输入 | `toukyou` → 東京，`ko-hi-` → 珈琲（こーひー），`fan` → ファン，`ti-` → ティー |
+| 罗马字 | 平文式/训令式混排，长音可写 `ou`/`oo`（按主码），也可用 `-` 表示长音；Hepburn 的 `tch` 促音（`matchi`）与 `m` 拨音（`shimbun`）同样支持，词库里两种拼法都有编码；扩展片假名按赫本式拼写，`fa`/`fi`/`fe`/`fo`、`wi`/`we`、`ti`/`di`、`tsa`/`tsi`/`tse`/`tso`、`she`/`je`/`che` 等均可直接输入 | `toukyou` → 東京，`ko-hi-` → 珈琲（こーひー），`fan` → ファン，`ti-` → ティー，`shimbun` → 新聞 |
 | 英文 | JMdict 外来语的英文来源（`lsource` 原词优先，缺失时用英文释义）；含连字符的词直接按 `-` | `schedule` → スケジュール，`ice-cream` → アイスクリーム |
 | 混打 | 最长拼音前缀 + 最长英文后缀，两边都查不到时英文原样上屏 | `liuxueshengvisa` → 留学生ビザ |
 
@@ -115,7 +115,7 @@ python tests/deploy_check.py D:\Rime\user     # 或指定目录
 | `ribenyu.prism.bin` | 14KB | 拼音音节表，几十 KB 属正常（rime_ice 是 40KB），不要误判为空 |
 | `ribenyu.reverse.bin` | 300KB | 反查表 |
 | `ribenyu_en.table.bin` | 1–2MB | 英文词库 |
-| `ribenyu_romaji.table.bin` | 6–8MB | 罗马字词库 |
+| `ribenyu_romaji.table.bin` | 9–10MB | 罗马字词库 |
 
 三条典型故障（前两条本仓库早期版本都踩过，现在应已消失）：
 

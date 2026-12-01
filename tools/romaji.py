@@ -1,4 +1,6 @@
-"""假名 -> 罗马字（赫本式为主，另出长音字面变体）。"""
+"""假名 -> 罗马字（赫本式为主，另出长音字面变体与 m 拨音变体）。"""
+
+import re
 
 BASE = {
     "あ": "a", "い": "i", "う": "u", "え": "e", "お": "o",
@@ -119,9 +121,19 @@ def kana_table():
     return [(r, k) for r, k in rev.items()]
 
 
+# 传统赫本式在 b/p/m 前把 ん 写作 m（しんぶん -> shimbun、せんぱい -> sempai）。
+# 只替换后接 b/p/m 的 n；词尾（ほん -> hon）与 n'（しんい -> shin'i）保持原样。
+_NASAL_M = re.compile(r"n(?=[bpm])")
+
+
 def variants(kana):
-    """主码 + 长音字面写法，覆盖两种输入习惯。"""
+    """主码 + 长音字面写法 + m 拨音写法，覆盖三种输入习惯。"""
     main = romanize(kana)
     alt = main.replace("oo", "o-").replace("ou", "o-").replace("uu", "u-").replace("aa", "a-")
     alt = alt.replace("ii", "i-").replace("ee", "e-")
-    return [c for c in dict.fromkeys([main, alt]) if c]
+    out = [main, alt]
+    for c in (main, alt):
+        m = _NASAL_M.sub("m", c)
+        if m != c:
+            out.append(m)
+    return [c for c in dict.fromkeys(out) if c]

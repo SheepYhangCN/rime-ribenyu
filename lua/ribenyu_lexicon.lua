@@ -140953,6 +140953,8 @@ zoom-lens	ズームレンズ	600
 三振	さんしん
 三教	さんきょう
 三文	さんもん
+三方	sambo-	さんぼう
+三方	sambou	さんぼう
 三方	sanbo-	さんぼう
 三方	sanbou	さんぼう
 三方	sanfang	さんぼう
@@ -142679,6 +142681,7 @@ zoom-lens	ズームレンズ	600
 両隣り	りょうどなり
 両雄	りょうゆう
 両面	liangmian	りょうめん
+両面	ryammen	りゃんめん
 両面	ryanmen	りゃんめん
 両面	ryo-men	りょうめん
 両面	ryoumen	りょうめん
@@ -143584,6 +143587,7 @@ zoom-lens	ズームレンズ	600
 乾分	こぶん
 乾咳	からせき
 乾場	ganchang	ほしば
+乾場	kamba	かんば
 乾場	kanba	かんば
 乾場	qianchang	ほしば
 乾場	qianshang	ほしば
@@ -144336,6 +144340,7 @@ zoom-lens	ズームレンズ	600
 人出	ひとで
 人切り	ひときり
 人前	hitomae	ひとまえ
+人前	nimmae	にんまえ
 人前	ninmae	にんまえ
 人前	renjian	にんまえ
 人前	renqian	にんまえ
@@ -145824,6 +145829,7 @@ zoom-lens	ズームレンズ	600
 何処迄も	どこまでも
 何分	heban	なにぶん
 何分	hefen	なにぶん
+何分	nampun	なんぷん
 何分	nanibun	なにぶん
 何分	nanpun	なんぷん
 何分にも	なにぶんにも
@@ -147907,6 +147913,8 @@ zoom-lens	ズームレンズ	600
 先払い	さきばらい
 先攻	せんこう
 先方	sakigata	さきがた
+先方	sempo-	せんぽう
+先方	sempou	せんぽう
 先方	senpo-	せんぽう
 先方	senpou	せんぽう
 先方	xianfang	せんぽう
@@ -149483,6 +149491,7 @@ zoom-lens	ズームレンズ	600
 写象	しゃしょう
 冠	guan	かんむり
 冠	kaburi	かぶり
+冠	kammuri	かんむり
 冠	kanmuri	かんむり
 冠り物	かぶりもの
 冠を曲げる	かんむりをまげる
@@ -150452,8 +150461,10 @@ zoom-lens	ズームレンズ	600
 分冊	ぶんさつ
 分列	ぶんれつ
 分別	banbie	ふんべつ
+分別	bumbetsu	ぶんべつ
 分別	bunbetsu	ぶんべつ
 分別	fenbie	ふんべつ
+分別	fumbetsu	ふんべつ
 分別	funbetsu	ふんべつ
 分別ごみ	ぶんべつごみ
 分別ゴミ	ぶんべつごみ
@@ -151686,6 +151697,8 @@ zoom-lens	ズームレンズ	600
 前方	maekata	まえかた
 前方	qianfang	ぜんぽう
 前方	qianpang	ぜんぽう
+前方	zempo-	ぜんぽう
+前方	zempou	ぜんぽう
 前方	zenpo-	ぜんぽう
 前方	zenpou	ぜんぽう
 前方後円墳	ぜんぽうこうえんふん
@@ -153116,6 +153129,8 @@ zoom-lens	ズームレンズ	600
 千万	chiyorozu	ちよろず
 千万	qianmo	せんばん
 千万	qianwan	せんばん
+千万	semban	せんばん
+千万	semman	せんまん
 千万	senban	せんばん
 千万	senman	せんまん
 千世	ちよ
@@ -153229,6 +153244,8 @@ zoom-lens	ズームレンズ	600
 半円形	はんえんけい
 半分	banban	はんぶん
 半分	banfen	はんぶん
+半分	hambun	はんぶん
+半分	hampun	はんぷん
 半分	hanbun	はんぶん
 半分	hanpun	はんぷん
 半分	panfen	はんぶん
@@ -153327,6 +153344,8 @@ zoom-lens	ズームレンズ	600
 半格	はんかく
 半棒術	はんぼうじゅつ
 半歩	banbu	はんぽ
+半歩	hambu	はんぶ
+半歩	hampo	はんぽ
 半歩	hanbu	はんぶ
 半歩	hanpo	はんぽ
 半歩	panbu	はんぽ
@@ -153382,6 +153401,8 @@ zoom-lens	ズームレンズ	600
 半病人	はんびょうにん
 半白	はんぱく
 半目	banmu	はんめ
+半目	hamme	はんめ
+半目	hammoku	はんもく
 半目	hanme	はんめ
 半目	hanmoku	はんもく
 半目	panmu	はんめ
@@ -153456,6 +153477,7 @@ zoom-lens	ズームレンズ	600
 半跏趺座	はんかふざ
 半身	banjuan	はんしん
 半身	banshen	はんしん
+半身	hammi	はんみ
 半身	hanmi	はんみ
 半身	hanshin	はんしん
 半身	panshen	はんしん
@@ -153498,6 +153520,7 @@ zoom-lens	ズームレンズ	600
 半開き	はんびらき
 半開国	はんかいこく
 半間	banjian	はんま
+半間	hamma	はんま
 半間	hangen	はんげん
 半間	hanma	はんま
 半間	panjian	はんま
@@ -158519,7 +158542,9 @@ zoom-lens	ズームレンズ	600
 塩干	えんかん
 塩性	えんせい
 塩析	えんせき
+塩梅	ambai	あんばい
 塩梅	anbai	あんばい
+塩梅	embai	えんばい
 塩梅	enbai	えんばい
 塩梅	yanmei	あんばい
 塩橋	えんきょう
@@ -160155,7 +160180,9 @@ zoom-lens	ズームレンズ	600
 大震災	だいしんさい
 大韓民国	dahanminguo	だいかんみんこく
 大韓民国	daihanminguo	だいかんみんこく
+大韓民国	daikamminkoku	だいかんみんこく
 大韓民国	daikanminkoku	だいかんみんこく
+大韓民国	tehamminguku	てはんみんぐく
 大韓民国	tehanminguku	てはんみんぐく
 大韓民國	だいかんみんこく
 大願	たいがん
@@ -160251,11 +160278,14 @@ zoom-lens	ズームレンズ	600
 天承	てんしょう
 天授	てんじゅ
 天敵	てんてき
+天文	tembun	てんぶん
+天文	temmon	てんもん
 天文	tenbun	てんぶん
 天文	tenmon	てんもん
 天文	tianwen	てんもん
 天文台	てんもんだい
 天文学	てんもんがく
+天日	tempi	てんぴ
 天日	tenjitsu	てんじつ
 天日	tenpi	てんぴ
 天日	tianri	てんぴ
@@ -160276,6 +160306,7 @@ zoom-lens	ズームレンズ	600
 天泣	てんきゅう
 天涯	てんがい
 天満宮	てんまんぐう
+天火	tempi	てんぴ
 天火	tenka	てんか
 天火	tenpi	てんぴ
 天火	tianhuo	てんか
@@ -160328,6 +160359,7 @@ zoom-lens	ズームレンズ	600
 天覧	てんらん
 天警	てんけい
 天象	てんしょう
+天辺	tempen	てんぺん
 天辺	tenpen	てんぺん
 天辺	teppen	てっぺん
 天辺	tianbian	てっぺん
@@ -167194,6 +167226,7 @@ zoom-lens	ズームレンズ	600
 御分	ごぶん
 御利益	ごりやく
 御前	gozen	ごぜん
+御前	ommae	おんまえ
 御前	onmae	おんまえ
 御前	yaqian	おまえ
 御前	yujian	おまえ
@@ -167560,6 +167593,7 @@ zoom-lens	ズームレンズ	600
 御願いします	おねがいします
 御願い致します	おねがいいたします
 御風呂	おふろ
+御飯	omamma	おまんま
 御飯	omanma	おまんま
 御飯	on'i-	おんいい
 御飯	on'ii	おんいい
@@ -173444,6 +173478,7 @@ zoom-lens	ズームレンズ	600
 斑雪	まだらゆき
 斑霧	むらぎり
 斑馬	banma	しまうま
+斑馬	hamba	はんば
 斑馬	hanba	はんば
 斑馬	madarauma	まだらうま
 斑鬣犬	ぶちたてがみいぬ
@@ -176408,6 +176443,7 @@ zoom-lens	ズームレンズ	600
 本管	ほんかん
 本箱	ほんばこ
 本節	benjie	ほんせつ
+本節	hombushi	ほんぶし
 本節	honbushi	ほんぶし
 本節	honsetsu	ほんせつ
 本篇	ほんぺん
@@ -176452,6 +176488,7 @@ zoom-lens	ズームレンズ	600
 本草学	ほんぞうがく
 本葉	benshe	ほんば
 本葉	benye	ほんば
+本葉	homba	ほんば
 本葉	honba	ほんば
 本葉	motoha	もとは
 本葬	ほんそう
@@ -176493,6 +176530,7 @@ zoom-lens	ズームレンズ	600
 本門佛立宗	ほんもんぶつりゅうしゅう
 本開き	ほんびらき
 本間	benjian	ほんま
+本間	homma	ほんま
 本間	honken	ほんけん
 本間	honma	ほんま
 本降り	ほんぶり
@@ -177311,6 +177349,7 @@ zoom-lens	ズームレンズ	600
 根拠地	こんきょち
 根掘り葉掘り	ねほりはほり
 根本	genben	こんぽん
+根本	kompon	こんぽん
 根本	konpon	こんぽん
 根本	nehon	ねほん
 根本的	こんぽんてき
@@ -179192,11 +179231,13 @@ zoom-lens	ズームレンズ	600
 段染	だんぞめ
 段染め	だんぞめ
 段段	ぎざぎざ
+段物	dammono	だんもの
 段物	danmono	だんもの
 段物	duanwu	たんもの
 段組	だんぐみ
 段落	だんらく
 段葛	だんかずら
+段袋	dambukuro	だんぶくろ
 段袋	danbukuro	だんぶくろ
 段袋	duandai	ずぼん
 段違い	だんちがい
@@ -184999,6 +185040,7 @@ zoom-lens	ズームレンズ	600
 甘味	ganmei	あまみ
 甘味	ganwei	あまみ
 甘味	hanwei	あまみ
+甘味	kammi	かんみ
 甘味	kanmi	かんみ
 甘味どころ	かんみどころ
 甘味料	かんみりょう
@@ -185546,6 +185588,7 @@ zoom-lens	ズームレンズ	600
 甲斐ない	かいない
 甲板	jiaban	かんぱん
 甲板	jiapan	かんぱん
+甲板	kampan	かんぱん
 甲板	kanpan	かんぱん
 甲板	ko-ita	こういた
 甲板	kouita	こういた
@@ -188047,6 +188090,7 @@ zoom-lens	ズームレンズ	600
 真面	まとも
 真面に	まともに
 真面目	majime	まじめ
+真面目	shimmemmoku	しんめんもく
 真面目	shinmenmoku	しんめんもく
 真面目	zhenmianmu	まじめ
 真面目くさる	まじめくさる
@@ -189049,6 +189093,9 @@ zoom-lens	ズームレンズ	600
 神教	しんきょう
 神明	shenmeng	しんめい
 神明	shenming	しんめい
+神明	shimmei	しんめい
+神明	shimmyo-	しんみょう
+神明	shimmyou	しんみょう
 神明	shinmei	しんめい
 神明	shinmyo-	しんみょう
 神明	shinmyou	しんみょう
@@ -197108,6 +197155,7 @@ zoom-lens	ズームレンズ	600
 蜻蜒	jingyan	とんぼ
 蜻蜒	qingdan	とんぼ
 蜻蜒	qingyan	とんぼ
+蜻蜒	yamma	やんま
 蜻蜒	yanma	やんま
 蜻蜓	とんぼ
 蜾蠃	すがる
@@ -198641,6 +198689,7 @@ zoom-lens	ズームレンズ	600
 見渡す	みわたす
 見澄ます	みすます
 見物	jianwu	けんぶつ
+見物	kembutsu	けんぶつ
 見物	kenbutsu	けんぶつ
 見物	mimono	みもの
 見物	xianwu	けんぶつ
@@ -198837,6 +198886,7 @@ zoom-lens	ズームレンズ	600
 親父	oyaji	おやじ
 親父	qinfu	おやじ
 親父	qingfu	おやじ
+親父	shimpu	しんぷ
 親父	shinpu	しんぷ
 親爺	おやじ
 親犬	おやいぬ
@@ -203764,6 +203814,8 @@ zoom-lens	ズームレンズ	600
 遠慮なく	えんりょなく
 遠慮のない	えんりょのない
 遠投	えんとう
+遠方	empo-	えんぽう
+遠方	empou	えんぽう
 遠方	enpo-	えんぽう
 遠方	enpou	えんぽう
 遠方	ochikata	おちかた
@@ -205005,6 +205057,7 @@ zoom-lens	ズームレンズ	600
 金平	jinpian	きんぴら
 金平	jinping	きんぴら
 金平	kanehira	かねひら
+金平	kimpira	きんぴら
 金平	kinpira	きんぴら
 金平ごぼう	きんぴらごぼう
 金平ゴボウ	きんぴらごぼう
@@ -205018,6 +205071,7 @@ zoom-lens	ズームレンズ	600
 金探し	きんさがし
 金文	きんぶん
 金星	jinxing	きんぼし
+金星	kimboshi	きんぼし
 金星	kinboshi	きんぼし
 金星	kinsei	きんせい
 金曜	きんよう
@@ -205037,6 +205091,7 @@ zoom-lens	ズームレンズ	600
 金盃	きんぱい
 金目	jinmu	かねめ
 金目	kaneme	かねめ
+金目	kimme	きんめ
 金目	kinme	きんめ
 金眼	きんめ
 金石	きんせき
@@ -205080,6 +205135,7 @@ zoom-lens	ズームレンズ	600
 金貨	きんか
 金貸し	かねかし
 金針	jinzhen	きんしん
+金針	kimbari	きんばり
 金針	kinbari	きんばり
 金針	kinshin	きんしん
 金鉗	かなばし
@@ -205266,6 +205322,7 @@ zoom-lens	ズームレンズ	600
 鉛白	えんぱく
 鉛筆	えんぴつ
 鉛管	えんかん
+鉛粉	empun	えんぷん
 鉛粉	enpun	えんぷん
 鉛粉	namarifun	なまりふん
 鉛粉	qianfen	えんぷん
@@ -207489,6 +207546,7 @@ zoom-lens	ズームレンズ	600
 雪止	ゆきどめ
 雪水	ゆきみず
 雪汁	ゆきしる
+雪洞	bombori	ぼんぼり
 雪洞	bonbori	ぼんぼり
 雪洞	setsudo-	せつどう
 雪洞	setsudou	せつどう
@@ -208064,6 +208122,8 @@ zoom-lens	ズームレンズ	600
 面白さ	おもしろさ
 面白み	おもしろみ
 面白味	おもしろみ
+面皰	mempo-	めんぽう
+面皰	mempou	めんぽう
 面皰	menpo-	めんぽう
 面皰	menpou	めんぽう
 面皰	mianpao	にきび
@@ -208909,6 +208969,7 @@ zoom-lens	ズームレンズ	600
 飯	fan	めし
 飯	i-	いい
 飯	ii	いい
+飯	mamma	まんま
 飯	manma	まんま
 飯	meshi	めし
 飯が食えない	めしがくえない
