@@ -2,6 +2,8 @@
 本项目使用 DeepSeek Harness + DeepSeek v4.1 Flash 1017 开发<br>
 灵感来源：[玛嗒玛嗒输入法](http://madamada.catchingnow.com/)
 
+![showcase](showcase.png)
+
 一个 Rime 输入方案：**用拼音打日文汉字、用英文打片假名、用罗马字打假名，而且可以混着打**。
 
 - 拼音：`jiankangbaoxian` → 健康保険（候选右侧标假名读音 けんこうほけん）
