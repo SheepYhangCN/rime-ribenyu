@@ -5,7 +5,7 @@
 # 词库许可：JMdict 派生，CC BY-SA 4.0，见 LICENSE-DATA.md。
 schema:
   schema_id: ribenyu_romaji
-  name: 日本语·英文部
+  name: 日本语·罗马字部
   version: "0.1.0"
   author:
     - rime-ribenyu

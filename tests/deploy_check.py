@@ -118,7 +118,20 @@ def scan_log(path, tail_bytes=512 * 1024):
     return data.decode("utf-8", "replace")
 
 
-def report_log(log_dir):
+def build_stamp(root):
+    """build/ 里最新产物的 mtime，用来判断日志是否属于最近这一次部署。"""
+    build = os.path.join(root, "build")
+    if not os.path.isdir(build):
+        return 0.0
+    stamps = []
+    for name in os.listdir(build):
+        path = os.path.join(build, name)
+        if os.path.isfile(path):
+            stamps.append(os.path.getmtime(path))
+    return max(stamps) if stamps else 0.0
+
+
+def report_log(log_dir, stamp, failures):
     path = newest_log(log_dir)
     if not path:
         print("日志: 未找到（跳过；用 --log-dir 指定）")
@@ -128,14 +141,21 @@ def report_log(log_dir):
     for needle, advice in SIGNATURES:
         count = text.count(needle)
         if count:
-            hits.append("%d× %s\n    → %s" % (count, needle, advice))
+            hits.append((count, needle, advice))
     print("日志: %s" % path)
-    if hits:
-        print("最近日志里出现过：")
-        for line in hits:
-            print("  " + line)
-    else:
+    if not hits:
         print("最近日志里没有已知故障签名。")
+        return
+    stale = os.path.getmtime(path) < stamp
+    print("最近日志里出现过：")
+    for count, needle, advice in hits:
+        print("  %d× %s\n    → %s" % (count, needle, advice))
+    if stale:
+        print("  但这份日志早于 build/ 里最新的产物，可能还没覆盖到本次部署；"
+              "若刚部署过仍没有新日志，说明部署没跑起来。")
+        return
+    for count, needle, advice in hits:
+        failures.append("日志里仍有 %d× %s —— 部署后 lua/词典仍没加载起来" % (count, needle))
 
 
 def main(argv):
@@ -158,7 +178,7 @@ def main(argv):
     check_build(root, failures)
     refs, deps = check.audit_schema(root, failures)
     print("方案审计: lua 组件 %d 个，依赖方案 %d 个" % (refs, deps))
-    report_log(log_dir)
+    report_log(log_dir, build_stamp(root), failures)
 
     for f in failures:
         print("FAIL " + f)
