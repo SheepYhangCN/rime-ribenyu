@@ -1,4 +1,4 @@
-"""离线回归：解析已生成词库，并用 lupa 执行 lua/ 下的真实 translator。
+"""离线回归：解析已生成词库，审计方案文件，并用 lupa 执行 lua/ 下的真实 translator。
 
 用法：python tests/check.py
 Lua 部分需要可选依赖 lupa（pip install lupa）；没有时跳过并在输出标注 SKIP，
@@ -15,6 +15,7 @@ sys.path.insert(0, HERE)
 
 MIN_PINYIN = 120000
 MIN_ENGLISH = 10000
+LUA_REF = re.compile(r"lua_(?:translator|filter)@(\S+)")
 
 
 def load_dict(path):
@@ -118,6 +119,125 @@ def python_mixed(words, english, inp):
     return out
 
 
+def top_blocks(text):
+    """按 0 缩进的关键字把 YAML 切成顶层块，避免引入 PyYAML。"""
+    blocks, name, cur = {}, None, []
+    for raw in text.splitlines():
+        if raw and not raw[0].isspace() and not raw.lstrip().startswith("#"):
+            if name is not None:
+                blocks[name] = cur
+            m = re.match(r"^([A-Za-z_][\w-]*):", raw)
+            name = m.group(1) if m else None
+            cur = []
+        elif name is not None:
+            cur.append(raw)
+    if name is not None:
+        blocks[name] = cur
+    return blocks
+
+
+def sub_list(lines, key):
+    """取块内 key: 之后、缩进更深的列表项。"""
+    for i, raw in enumerate(lines):
+        if raw.strip() == key + ":":
+            base = len(raw) - len(raw.lstrip())
+            out = []
+            for nxt in lines[i + 1:]:
+                s = nxt.strip()
+                if not s or s.startswith("#"):
+                    continue
+                if not s.startswith("- ") or (len(nxt) - len(nxt.lstrip())) <= base:
+                    break
+                out.append(s[2:].strip())
+            return out
+    return []
+
+
+def sub_value(lines, key):
+    """取块内 key: value 的标量值（去掉引号）。"""
+    for raw in lines:
+        s = raw.strip()
+        if s.startswith(key + ":"):
+            return s[len(key) + 1:].strip().strip('"').strip("'")
+    return None
+
+
+def read_text(path):
+    with open(path, encoding="utf-8") as f:
+        return f.read()
+
+
+def audit_schema(root, failures):
+    """审计 ribenyu.schema.yaml：lua 引用写法、依赖方案、开关。
+
+    这三处都出过真实故障（lua 少了 *、词典没有被依赖方案带进构建、
+    方案选单里多余的开关），所以放进回归。
+    """
+    path = os.path.join(root, "ribenyu.schema.yaml")
+    if not os.path.exists(path):
+        failures.append("[schema] 缺少 ribenyu.schema.yaml")
+        return 0, 0
+    blocks = top_blocks(read_text(path))
+    for need in ("schema", "engine", "translator"):
+        if need not in blocks:
+            failures.append("[schema] 缺少 %s 段" % need)
+            return 0, 0
+
+    if sub_value(blocks["schema"], "schema_id") != "ribenyu":
+        failures.append("[schema] schema_id 不是 ribenyu")
+
+    if sub_value(blocks["translator"], "dictionary") != "ribenyu":
+        failures.append("[schema] translator.dictionary 不是 ribenyu")
+    if not os.path.exists(os.path.join(root, "ribenyu.dict.yaml")):
+        failures.append("[schema] 缺少 ribenyu.dict.yaml")
+
+    refs = []
+    for key in ("translators", "filters"):
+        for item in sub_list(blocks["engine"], key):
+            refs.extend(m.group(1) for m in LUA_REF.finditer(item))
+    if len(refs) != 3:
+        failures.append("[schema] lua 组件应为 3 个（kana/mixed/reading），实得 %d" % len(refs))
+    for ref in refs:
+        if not ref.startswith("*"):
+            failures.append("[schema] lua 组件 %r 缺少 *，会被当成全局变量查找" % ref)
+        module = ref.lstrip("*")
+        if not os.path.exists(os.path.join(root, "lua", module + ".lua")):
+            failures.append("[schema] lua 组件 %r 没有对应文件 lua/%s.lua" % (ref, module))
+
+    deps = sub_list(blocks["schema"], "dependencies")
+    for dep in deps:
+        dep_schema = os.path.join(root, dep + ".schema.yaml")
+        if not os.path.exists(dep_schema):
+            failures.append("[schema] 依赖 %r 缺少 %s.schema.yaml" % (dep, dep))
+            continue
+        dblocks = top_blocks(read_text(dep_schema))
+        if sub_value(dblocks.get("schema", []), "schema_id") != dep:
+            failures.append("[依赖 %s] schema_id 与文件名不一致" % dep)
+        ddict = sub_value(dblocks.get("translator", []), "dictionary")
+        if ddict != dep:
+            failures.append("[依赖 %s] translator.dictionary 应为 %s，实得 %r" % (dep, dep, ddict))
+        if not os.path.exists(os.path.join(root, dep + ".dict.yaml")):
+            failures.append("[依赖 %s] 缺少 %s.dict.yaml" % (dep, dep))
+
+    for item in sub_list(blocks["engine"], "translators"):
+        m = re.match(r"table_translator@(\S+)", item)
+        if not m:
+            continue
+        ns = m.group(1)
+        dic = sub_value(blocks.get(ns, []), "dictionary")
+        if not dic:
+            failures.append("[schema] table_translator@%s 没有 %s 配置块" % (ns, ns))
+            continue
+        if dic not in deps:
+            failures.append("[schema] %r 不在 schema.dependencies 里，部署时不会编译" % dic)
+        if not os.path.exists(os.path.join(root, dic + ".dict.yaml")):
+            failures.append("[schema] 缺少 %s.dict.yaml" % dic)
+
+    if "switches" in blocks:
+        failures.append("[schema] 不应再声明 switches（方案选单会多出无用项）")
+    return len(refs), len(deps)
+
+
 def main():
     py = load_dict(os.path.join(ROOT, "ribenyu.dict.yaml"))
     alias_path = os.path.join(ROOT, "ribenyu_alias.dict.yaml")
@@ -142,6 +262,7 @@ def main():
     failures = []
     kana_skipped = 0
     readings_verified = 0
+    lua_refs, deps = audit_schema(ROOT, failures)
 
     for kind, inp, expected, expected_reading in load_cases():
         if kind == "kana":
@@ -220,6 +341,7 @@ def main():
     print("english rows=%d codes=%d" % (n_en, len(en)))
     print("romaji rows=%d codes=%d" % (sum(len(v) for v in ro.values()), len(ro)))
     print("reading entries=%d, lexicon codes=%d/%d" % (len(reading), len(lex_words), len(lex_en)))
+    print("schema audit: lua refs=%d dependencies=%d switches=none" % (lua_refs, deps))
     if lua is None:
         print(lua_note)
     else:

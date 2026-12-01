@@ -10,19 +10,18 @@ schema:
   description: |
     拼音打日文汉字（候选带假名读音）、英文打片假名、罗马字打假名，可混打。
     例：jiankangbaoxian → 健康保険，schedule → スケジュール，liuxueshengvisa → 留学生ビザ。
-  dependencies: []
+  # 这两项不是「可选方案」，而是让部署器去编译 ribenyu_en / ribenyu_romaji
+  # 两本词典：部署器只编译方案自己 translator/dictionary 那本，其余词典必须
+  # 由依赖方案带进来（见 rime-ice 的 dependencies: [melt_eng, radical_pinyin]）。
+  # 依赖方案不会出现在方案选单里。
+  dependencies:
+    - ribenyu_en
+    - ribenyu_romaji
 
-switches:
-  - name: ascii_mode
-    reset: 0
-    states:
-      - 日文
-      - 西文
-  - name: ascii_punct
-    reset: 0
-    states:
-      - 。，
-      - ．，
+# 这里故意不声明任何 switch，方案选单里就不会出现「日文→西文」「。，→.，」。
+# ascii_mode / ascii_punct 两个选项本身仍在运行时存在且默认关闭：
+# ascii_composer 照常响应 Shift+Space（key_binder 的 default 预设），
+# ascii_punct 未声明即为关，标点输出 。，
 
 engine:
   processors:
@@ -45,10 +44,12 @@ engine:
     - script_translator
     - table_translator@english
     - table_translator@romaji
-    - lua_translator@ribenyu_kana
-    - lua_translator@ribenyu_mixed
+    # 必须带 * ：带 * 才用 require 加载模块并把返回值当组件，不带 * 则按
+    # 全局变量名查找，只会得到 func type: nil。
+    - lua_translator@*ribenyu_kana
+    - lua_translator@*ribenyu_mixed
   filters:
-    - lua_filter@ribenyu_reading
+    - lua_filter@*ribenyu_reading
     - uniquifier
 
 speller:

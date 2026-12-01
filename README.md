@@ -23,6 +23,8 @@
 
 ```
 ribenyu.schema.yaml         方案定义：speller / translator / filter / 标点
+ribenyu_en.schema.yaml      依赖方案：只为让部署器编译 ribenyu_en 词典
+ribenyu_romaji.schema.yaml  依赖方案：同上，对应罗马字词典
 ribenyu.dict.yaml           拼音 → 日文汉字词（约 23 万词条，import_tables 引入补码库）
 ribenyu_alias.dict.yaml     人工补码（独立文件、CC BY-NC-SA，默认只有表头）
 ribenyu_romaji.dict.yaml    罗马字 → 词形
@@ -36,6 +38,7 @@ tools/                      抓取与生成脚本（Python）
 data/alias.tsv              人工补码表（code<TAB>词条）
 tests/cases.tsv             回归用例
 tests/check.py              离线校验脚本（有 lupa 时直接跑真实 Lua）
+tests/deploy_check.py       部署后只读自检（文件齐全性、构建产物、日志）
 tests/lua_harness.py        用 lupa 执行 lua/ 下 translator/filter 的测试脚手架
 build-report.txt            最近一次构建的统计
 ```
@@ -44,9 +47,11 @@ build-report.txt            最近一次构建的统计
 
 1. 安装一个带 **librime-lua** 插件的 Rime 发行版：Windows 用 [Weasel](https://github.com/rime/weasel/releases)（0.16+ 自带），macOS 用鼠须管，Linux 用 ibus-rime / fcitx5-rime。
 2. 把以下文件复制到 Rime 用户目录（Windows：`%APPDATA%\Rime`；macOS：`~/Library/Rime`）：
-   `ribenyu.schema.yaml`、`ribenyu.dict.yaml`、`ribenyu_alias.dict.yaml`、`ribenyu_romaji.dict.yaml`、`ribenyu_en.dict.yaml`，以及整个 `lua/` 目录（保持目录名为 `lua`）。
+   `ribenyu.schema.yaml`、`ribenyu_en.schema.yaml`、`ribenyu_romaji.schema.yaml`、`ribenyu.dict.yaml`、`ribenyu_alias.dict.yaml`、`ribenyu_romaji.dict.yaml`、`ribenyu_en.dict.yaml`，以及整个 `lua/` 目录（保持目录名为 `lua`）。
+   两个 `ribenyu_*.schema.yaml` 是**依赖方案**：它们不出现在方案选单里，作用只是让部署器去编译 `ribenyu_en` / `ribenyu_romaji` 这两本词典，不能漏。
 3. 把 `default.custom.yaml.snippet` 里的内容合并进 `default.custom.yaml` 的 `patch` 节点，把 `ribenyu` 加进 `schema_list`。若你已经在用 rime-ice，只需加一行 `- schema: ribenyu`，不要整段覆盖。
-4. 重新部署（Weasel：右键托盘图标 →「重新部署」；鼠须管：菜单 →「重新部署」），然后用 `F4` 之类的方式切换到「日本语」。
+4. 重新部署（Weasel：右键托盘图标 →「重新部署」；鼠须管：菜单 →「重新部署」）。首次部署要编译三本词典（约 40 万 + 6 万 + 31 万条），**可能要好几分钟**，中途不要关掉；部署完成后跑一次 `python tests/deploy_check.py` 确认 `build/` 里三本 `table.bin` 都在。
+5. 用 `F4` 之类的方式切换到「日本语」，按下面的「用法」冒烟。
 
 本方案不依赖 rime-ice，只用到 Rime 自带的 `default` 预设（标点、按键绑定），因此单独安装也能运行。
 
@@ -60,6 +65,8 @@ build-report.txt            最近一次构建的统计
 | 罗马字 | 平文式/训令式混排，长音可写 `ou`/`oo`（按主码），也可用 `-` 表示长音；Hepburn 的 `tch` 促音（`matchi`）与 `m` 拨音（`shimbun`）同样支持；扩展片假名按赫本式拼写，`fa`/`fi`/`fe`/`fo`、`wi`/`we`、`ti`/`di`、`tsa`/`tsi`/`tse`/`tso`、`she`/`je`/`che` 等均可直接输入 | `toukyou` → 東京，`ko-hi-` → 珈琲（こーひー），`fan` → ファン，`ti-` → ティー |
 | 英文 | JMdict 外来语的英文来源（`lsource` 原词优先，缺失时用英文释义）；含连字符的词直接按 `-` | `schedule` → スケジュール，`ice-cream` → アイスクリーム |
 | 混打 | 最长拼音前缀 + 最长英文后缀，两边都查不到时英文原样上屏 | `liuxueshengvisa` → 留学生ビザ |
+
+方案里**没有声明任何开关**，所以方案选单里只会有「日本语」，不会多出「日文→西文」「。，→.，」这类条目。`ascii_mode` / `ascii_punct` 两个选项在运行时依然存在且默认关闭：临时要打 ASCII 用 Shift+Space 切（`key_binder` 的 `default` 预设），标点默认输出 `。，`。
 
 候选列表里，拼音/罗马字命中的词条右侧会显示假名读音；按空格或数字选词，`Esc` 取消。同形异读词按实际编码分别注音（`paichuu` → 白酒 ぱいちゅう，`baijiu` → 白酒 しろざけ），不会把另一个读音标上去。读音注释与混打依赖 `lua/ribenyu_lexicon.lua` 的规模上限（拼音/罗马字取权重最高的 5 万个编码，英文 1.5 万个），超出上限的冷僻词仍能正常打出，只是不带注释、也不参与混打切分。
 
@@ -84,7 +91,39 @@ python tests/check.py          # 离线回归：用例命中、读音注释、�
 
 `tests/check.py` 会解析实际生成的四个词库，检查用例命中、读音注释、编码合法性与规模下限（汉字词 ≥ 12 万、外来语 ≥ 1 万）。装了 `lupa` 时，`mixed` / `kana` 用例与读音注释会直接调用 `lua/` 下的真实代码执行，而不是在 Python 里另写一套模型；没装则混打用例退回等价模型，输出里标注 `SKIP`。
 
-默认不校验候选排序、注释在真实输入法里的渲染效果，以及真实上屏行为——这些需要部署到 Weasel 后人工自检。
+默认不校验候选排序、注释在真实输入法里的渲染效果，以及真实上屏行为——这些需要部署到 Weasel 后人工自检（冒烟四条：`jiankangbaoxian` → 健康保険、`schedule` → スケジュール、`toukyou` → 東京、`liuxueshengvisa` → 留学生ビザ）。
+
+`tests/check.py` 还会静态审计方案文件：lua 引用是否带 `*`、每个 `table_translator@` 的词典是否在 `dependencies` 里且配有依赖方案、方案是否又冒出了多余的 `switches`。
+
+## 部署自检与排错
+
+部署完先跑（只读，不会改动你的 Rime 目录）：
+
+~~~bash
+set PYTHONIOENCODING=utf-8
+python tests/deploy_check.py                  # 默认扫 %APPDATA%\Rime
+python tests/deploy_check.py D:\Rime\user     # 或指定目录
+~~~
+
+它会检查：文件是否齐全、`build/` 里的构建产物是否都在且体积正常、已部署的方案里 lua 引用与依赖是否正确，并扫一遍最新的 Weasel 日志给出结论。
+
+`build/` 里应有的东西（体积是量级，不是精确值）：
+
+| 文件 | 量级 | 说明 |
+| --- | --- | --- |
+| `ribenyu.table.bin` | 9MB | 拼音词库 |
+| `ribenyu.prism.bin` | 14KB | 拼音音节表，几十 KB 属正常（rime_ice 是 40KB），不要误判为空 |
+| `ribenyu.reverse.bin` | 300KB | 反查表 |
+| `ribenyu_en.table.bin` | 1–2MB | 英文词库 |
+| `ribenyu_romaji.table.bin` | 6–8MB | 罗马字词库 |
+
+两条典型故障（本仓库早期版本都踩过，现在应已消失）：
+
+- 日志 `Lua Compoment of initialize error: ... func type: nil`，随后每次按键 `LuaTranslation::Next error ... attempt to call a nil value`：
+  librime-lua 的引用必须写成 `lua_translator@*模块名` / `lua_filter@*模块名`，**带 `*` 才用 `require` 加载**；不带 `*` 会被当成全局变量查找，永远是 nil。
+- 日志 `attempt to open non-existent file ...\build\ribenyu_en.table.bin` → `Error loading table for dictionary 'ribenyu_en'`：
+  部署器只编译方案自己 `translator/dictionary` 指向的那本词典，其余词典必须由 `schema/dependencies` 里的**依赖方案**带进来（rime-ice 用 `dependencies: [melt_eng, radical_pinyin]` 就是这个原因）。缺 `ribenyu_en.schema.yaml` 或 `dependencies` 少一项，英文/罗马字就一个候选都没有。
+
 
 ## 许可
 
