@@ -71,7 +71,10 @@ local function translator(input, seg)
   if not kana or kana == "" then
     return
   end
-  yield(Candidate("kana", seg.start, seg._end, kana))
+  -- 第 5 个参数显式给空串：不同版本的 librime-lua 里 Candidate() 的参数个数
+  -- 不一样（comment 在第 5 位或第 6 位），少给一个会报
+  -- "bad argument #5/#6 (string expected, got no value)" 并让整个组件失效。
+  yield(Candidate("kana", seg.start, seg._end, kana, ""))
 end
 
 return { func = translator }

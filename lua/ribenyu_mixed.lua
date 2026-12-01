@@ -69,7 +69,14 @@ local function translator(input, seg)
       elseif r1 then
         comment = r1
       end
-      yield(Candidate("mixed", seg.start, seg._end, text, comment))
+      -- 第 5 个参数给空串再用属性补注释，理由同 ribenyu_kana.lua。
+      local cand = Candidate("mixed", seg.start, seg._end, text, "")
+      if comment then
+        pcall(function()
+          cand.comment = comment
+        end)
+      end
+      yield(cand)
       yielded = yielded + 1
       if yielded >= 3 then
         break

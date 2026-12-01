@@ -11,7 +11,9 @@ LUA_DIR = os.path.join(ROOT, "lua")
 
 PRELUDE = r"""
 function Candidate(t, s, e, text, comment)
-  return { type = t, start = s, _end = e, text = text, comment = comment }
+  local c = { type = t, start = s, _end = e, text = text, comment = comment }
+  c.get_genuine = function(self) return self end
+  return c
 end
 
 function ShadowCandidate(item, t, text, comment)
@@ -30,12 +32,20 @@ end
 function _filter(module_name, input, raw)
   local m = require(module_name)
   local items = { Candidate("test", 0, #input, input, nil) }
-  local idx = 0
   local out = {}
-  local env = { iter = function() return function() idx = idx + 1; return items[idx] end end,
-                engine = { context = { input = raw or input } } }
+  -- 与真实 librime-lua 一致：filter(input, env)，input 是候选项列表，
+  -- 用 input:iter() 遍历；env 只带 engine。
+  local translation = {}
+  function translation:iter()
+    local idx = 0
+    return function()
+      idx = idx + 1
+      return items[idx]
+    end
+  end
+  local env = { engine = { context = { input = raw or input } } }
   _G.yield = function(c) out[#out + 1] = { text = c.text, comment = c.comment, type = c.type } end
-  m.filter(input, env)
+  m.filter(translation, env)
   return out
 end
 """

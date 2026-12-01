@@ -32,8 +32,10 @@ local function filter(input, env)
   if env and env.engine and env.engine.context and env.engine.context.input then
     raw = env.engine.context.input:gsub("%s+", "")
   end
-  for cand in env:iter() do
-    local out = cand
+  -- filter 的第一个参数是候选项列表（Translation）：用 input:iter() 遍历。
+  -- env 上只有 engine/path，没有 iter；写成 env:iter() 会在每次按键时
+  -- 报 "attempt to call a nil value (method 'iter')"。
+  for cand in input:iter() do
     local per = map[cand.text]
     local r = nil
     if type(per) == "string" then
@@ -42,12 +44,16 @@ local function filter(input, env)
       r = per[raw]
     end
     if r then
-      local ok, shadow = pcall(ShadowCandidate, cand, cand.type, cand.text, r)
-      if ok and shadow then
-        out = shadow
-      end
+      -- 复杂候选项的注释挂在 get_genuine() 返回的真实候选项上；
+      -- 拿不到（或该类型不允许改注释）就保持原样。
+      pcall(function()
+        local genuine = cand:get_genuine()
+        if genuine then
+          genuine.comment = r
+        end
+      end)
     end
-    yield(out)
+    yield(cand)
   end
 end
 

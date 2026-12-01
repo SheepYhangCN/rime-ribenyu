@@ -117,12 +117,14 @@ python tests/deploy_check.py D:\Rime\user     # 或指定目录
 | `ribenyu_en.table.bin` | 1–2MB | 英文词库 |
 | `ribenyu_romaji.table.bin` | 6–8MB | 罗马字词库 |
 
-两条典型故障（本仓库早期版本都踩过，现在应已消失）：
+三条典型故障（前两条本仓库早期版本都踩过，现在应已消失）：
 
 - 日志 `Lua Compoment of initialize error: ... func type: nil`，随后每次按键 `LuaTranslation::Next error ... attempt to call a nil value`：
   librime-lua 的引用必须写成 `lua_translator@*模块名` / `lua_filter@*模块名`，**带 `*` 才用 `require` 加载**；不带 `*` 会被当成全局变量查找，永远是 nil。
 - 日志 `attempt to open non-existent file ...\build\ribenyu_en.table.bin` → `Error loading table for dictionary 'ribenyu_en'`：
   部署器只编译方案自己 `translator/dictionary` 指向的那本词典，其余词典必须由 `schema/dependencies` 里的**依赖方案**带进来（rime-ice 用 `dependencies: [melt_eng, radical_pinyin]` 就是这个原因）。缺 `ribenyu_en.schema.yaml` 或 `dependencies` 少一项，英文/罗马字就一个候选都没有。
+- 能打出组合（带下划线）却**没有任何候选**，日志里每次按键都有 `LuaTranslation::Next error ... lua\ribenyu_reading.lua:NN: attempt to call a nil value` 或 `bad argument #N to '?' (string expected, got no value)`：
+  lua 组件崩了，filter 产出 0 个候选，表现就是「有组合、无候选」。遍历候选列表要用 `input:iter()`（不是 `env:iter()`），而 `Candidate()` 的参数个数又随 librime-lua 版本而变，所以**改了 `lua/` 就要把整个 `lua/` 目录连同 schema 一起复制过去再重新部署**；只换 schema 不换 lua 会继续崩。
 
 ## 许可
 
