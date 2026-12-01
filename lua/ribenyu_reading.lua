@@ -28,11 +28,13 @@ end
 
 local function filter(input, env)
   local map = load()
-  local raw = ""
+  local raw, loose = "", ""
   if env and env.engine and env.engine.context and env.engine.context.input then
-    -- 方案 speller/delimiter 是 " '"，空格和单引号都是合法分音节符，
-    -- 两种都要去掉才能查到紧凑编码下的逐码读音（如 ch'usheng）。
-    raw = env.engine.context.input:gsub("[%s']+", "")
+    -- 方案 speller/delimiter 是 " '"，空格与单引号都可能出现在输入里：
+    -- 先去空格精确匹配（编码本身可能带单引号，如 hon'ya ほんや），
+    -- 再去单引号兜底（用户按音节打 ch'usheng 时查 chusheng）。
+    raw = env.engine.context.input:gsub("%s+", "")
+    loose = raw:gsub("'", "")
   end
   -- filter 的第一个参数是候选项列表（Translation），用 input:iter() 遍历；
   -- env 上只有 engine 与 path。
@@ -42,7 +44,7 @@ local function filter(input, env)
     if type(per) == "string" then
       r = per
     elseif per then
-      r = per[raw]
+      r = per[raw] or per[loose]
     end
     if r then
       -- 复杂候选项的注释挂在 get_genuine() 返回的真实候选项上；
