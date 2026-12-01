@@ -124,7 +124,6 @@ python tests/deploy_check.py D:\Rime\user     # 或指定目录
 - 日志 `attempt to open non-existent file ...\build\ribenyu_en.table.bin` → `Error loading table for dictionary 'ribenyu_en'`：
   部署器只编译方案自己 `translator/dictionary` 指向的那本词典，其余词典必须由 `schema/dependencies` 里的**依赖方案**带进来（rime-ice 用 `dependencies: [melt_eng, radical_pinyin]` 就是这个原因）。缺 `ribenyu_en.schema.yaml` 或 `dependencies` 少一项，英文/罗马字就一个候选都没有。
 
-
 ## 许可
 
 - **代码**（`tools/`、`lua/`、schema、测试）：GPL-3.0，见 [LICENSE](LICENSE)。
