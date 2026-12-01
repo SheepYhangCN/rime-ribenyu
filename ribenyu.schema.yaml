@@ -18,11 +18,10 @@ schema:
     - ribenyu_en
     - ribenyu_romaji
 
-# 这里故意不声明任何 switch，方案选单里就不会出现「日文→西文」「。，→.，」。
-# ascii_mode / ascii_punct 两个选项本身仍在运行时存在且默认关闭：
-# 切西文用 Shift+Space（下面 key_binder 里显式绑定）或 Ctrl+Shift+2
-# （default 预设的 numbered_mode_switch 自带）；长按左 Shift 可临时行内
-# 输入大写。ascii_punct 未声明即为关，标点输出 。，
+# 不声明 switch，方案选单里只有本方案。ascii_mode / ascii_punct 在运行时
+# 存在且默认关闭：切西文用 Shift+Space（下面 key_binder 里显式绑定）或
+# Ctrl+Shift+2（default 预设的 numbered_mode_switch 自带）；长按左 Shift
+# 可临时行内输入大写。ascii_punct 未声明即为关，标点输出 。，
 
 engine:
   processors:
@@ -89,7 +88,7 @@ punctuator:
 
 key_binder:
   import_preset: default
-  # default 预设里并没有 Shift+space，而 ascii_composer 的 switch_key 只认
-  # Shift_L / Shift_R，所以这里显式补一条，保证不靠方案选单也能切西文。
+  # default 预设没有 Shift+space，ascii_composer 的 switch_key 只认
+  # Shift_L / Shift_R，所以在 bindings 里显式绑定。
   bindings:
     - { when: always, accept: Shift+space, toggle: ascii_mode }

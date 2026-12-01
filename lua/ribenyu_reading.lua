@@ -34,9 +34,8 @@ local function filter(input, env)
     -- 两种都要去掉才能查到紧凑编码下的逐码读音（如 ch'usheng）。
     raw = env.engine.context.input:gsub("[%s']+", "")
   end
-  -- filter 的第一个参数是候选项列表（Translation）：用 input:iter() 遍历。
-  -- env 上只有 engine/path，没有 iter；写成 env:iter() 会在每次按键时
-  -- 报 "attempt to call a nil value (method 'iter')"。
+  -- filter 的第一个参数是候选项列表（Translation），用 input:iter() 遍历；
+  -- env 上只有 engine 与 path。
   for cand in input:iter() do
     local per = map[cand.text]
     local r = nil

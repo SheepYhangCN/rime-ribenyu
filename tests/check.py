@@ -16,6 +16,10 @@ sys.path.insert(0, HERE)
 MIN_PINYIN = 120000
 MIN_ENGLISH = 10000
 LUA_REF = re.compile(r"lua_(?:translator|filter)@(\S+)")
+# 注释与文档只写当前行为与设计理由；命中下列词即视为更新日志口吻。
+CHANGELOG_MARKS = ("修复", "改成", "以前", "原来", "早期版本", "补上",
+                   "这次", "上次", "更新记录", "改动记录", "新增了", "不再需要")
+STYLE_SKIP = {"ribenyu_lexicon.lua", "ribenyu_romaji_table.lua"}
 
 
 def load_dict(path):
@@ -170,8 +174,8 @@ def read_text(path):
 def audit_schema(root, failures):
     """审计 ribenyu.schema.yaml：lua 引用写法、依赖方案、开关。
 
-    这三处都出过真实故障（lua 少了 *、词典没有被依赖方案带进构建、
-    方案选单里多余的开关），所以放进回归。
+    lua 引用少了 * 会被当成全局变量查找；词典不进依赖方案就不会被编译；
+    方案里声明 switches 会让方案选单多出无用项。三者都放进回归。
     """
     path = os.path.join(root, "ribenyu.schema.yaml")
     if not os.path.exists(path):
@@ -234,8 +238,44 @@ def audit_schema(root, failures):
             failures.append("[schema] 缺少 %s.dict.yaml" % dic)
 
     if "switches" in blocks:
-        failures.append("[schema] 不应再声明 switches（方案选单会多出无用项）")
+        failures.append("[schema] 不声明 switches（方案选单会多出无用项）")
     return len(refs), len(deps)
+
+
+def audit_comments(root, failures):
+    """手写文件里只允许「当前行为 / 设计理由」式注释，不留改动记录。"""
+    targets = []
+    for name in ("README.md", "LICENSE-DATA.md", "ribenyu.schema.yaml",
+                 "ribenyu_en.schema.yaml", "ribenyu_romaji.schema.yaml"):
+        path = os.path.join(root, name)
+        if os.path.exists(path):
+            targets.append(path)
+    for sub in ("lua", "tools", "tests"):
+        folder = os.path.join(root, sub)
+        if not os.path.isdir(folder):
+            continue
+        for name in sorted(os.listdir(folder)):
+            if name.endswith((".lua", ".py")) and name not in STYLE_SKIP:
+                targets.append(os.path.join(folder, name))
+
+    for path in targets:
+        if path.endswith(".lua"):
+            prefix = "--"
+        elif path.endswith((".py", ".yaml")):
+            prefix = "#"
+        else:
+            prefix = ""
+        rel = os.path.relpath(path, root).replace(os.sep, "/")
+        for number, line in enumerate(read_text(path).splitlines(), 1):
+            stripped = line.strip()
+            if prefix and not stripped.startswith(prefix):
+                continue
+            for mark in CHANGELOG_MARKS:
+                if mark in stripped:
+                    failures.append("[style] %s:%d 注释里有改动记录式表述 %r（%s）"
+                                    % (rel, number, mark, stripped[:60]))
+                    break
+    return len(targets)
 
 
 def main():
@@ -263,6 +303,7 @@ def main():
     kana_skipped = 0
     readings_verified = 0
     lua_refs, deps = audit_schema(ROOT, failures)
+    style_files = audit_comments(ROOT, failures)
 
     for kind, inp, expected, expected_reading in load_cases():
         if kind == "kana":
@@ -356,6 +397,7 @@ def main():
     print("romaji rows=%d codes=%d" % (sum(len(v) for v in ro.values()), len(ro)))
     print("reading entries=%d, lexicon codes=%d/%d" % (len(reading), len(lex_words), len(lex_en)))
     print("schema audit: lua refs=%d dependencies=%d switches=none" % (lua_refs, deps))
+    print("style audit: no changelog comments (%d files)" % style_files)
     if lua is None:
         print(lua_note)
     else:

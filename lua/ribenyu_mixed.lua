@@ -69,7 +69,7 @@ local function translator(input, seg)
       elseif r1 then
         comment = r1
       end
-      -- 第 5 个参数给空串再用属性补注释，理由同 ribenyu_kana.lua。
+      -- 第 5 个参数传空串，注释写 comment 属性
       local cand = Candidate("mixed", seg.start, seg._end, text, "")
       if comment then
         pcall(function()
